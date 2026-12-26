@@ -6,14 +6,7 @@ import { fetchSongPreview } from '../lib/musicPreview'
 
 const GENRE_FILTERS = [
   'All',
-  'Reggae',
-  'Jazz',
-  'House',
-  'Blues',
-  'Funk',
-  'Rock',
-  'Hip-hop',
-  'Classical',
+  ...Array.from(new Set(artistsData.map((artist) => artist.genre))),
 ]
 
 function formatTime(sec) {
@@ -165,7 +158,7 @@ export default function ArtistsPage({ profile, initialGenre = 'All' }) {
             Singers, Songs &amp; Genres
           </h1>
           <p className="page-subtitle" style={{ margin: 0 }}>
-            {artistsData.length} iconic artists across 8 genres — click any song
+            {artistsData.length} iconic artists across {GENRE_FILTERS.length - 1} genres — click any song
             to play a preview right here!
           </p>
         </div>

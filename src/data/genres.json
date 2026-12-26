@@ -46,5 +46,117 @@
       { "id": "kick", "label": "Kick", "steps": [1, 0, 1, 0, 1, 0, 1, 0] }
     ],
     "history": "DJs in Chicago combined disco records with drum machines and synthesizers, stripping tracks down to a hypnotic, steady kick that made everyone dance."
+  },
+  {
+    "id": "blues",
+    "name": "Blues",
+    "subtitle": "US South · late 1800s · storytelling through bent notes",
+    "whatMakesIt": "Feeling: bent 'blue' notes and call-and-answer phrasing between the singer and guitar.",
+    "listenFor": "A rolling shuffle pulse, crying guitar bends, and 12-bar chord patterns.",
+    "patternName": "Blues shuffle pattern",
+    "bpm": 86,
+    "swing": 0.4,
+    "tracks": [
+      { "id": "hihat", "label": "Hi-hat", "steps": [1, 1, 1, 1, 1, 1, 1, 1] },
+      { "id": "snare", "label": "Snare", "steps": [0, 0, 1, 0, 0, 0, 1, 0] },
+      { "id": "kick", "label": "Kick", "steps": [1, 0, 0, 1, 1, 0, 0, 0] }
+    ],
+    "history": "Created in the American South, the blues shaped nearly every modern genre that followed — from jazz and rock to R&B and hip-hop."
+  },
+  {
+    "id": "rock",
+    "name": "Rock",
+    "subtitle": "USA · 1950s · guitars, drums, and raw energy",
+    "whatMakesIt": "A strong backbeat on beats 2 and 4 with driving guitar energy.",
+    "listenFor": "Loud snare cracks on 2 and 4, steady eighth-note hi-hats, and distorted electric guitar riffs.",
+    "patternName": "Classic rock backbeat",
+    "bpm": 118,
+    "swing": 0,
+    "tracks": [
+      { "id": "hihat", "label": "Hi-hat", "steps": [1, 1, 1, 1, 1, 1, 1, 1] },
+      { "id": "snare", "label": "Snare", "steps": [0, 0, 1, 0, 0, 0, 1, 0] },
+      { "id": "kick", "label": "Kick", "steps": [1, 0, 0, 0, 1, 1, 0, 0] }
+    ],
+    "history": "Fusing blues, rhythm and blues, and country, rock exploded in the 1950s around the electric guitar and a pounding drum backbeat."
+  },
+  {
+    "id": "funk",
+    "name": "Funk",
+    "subtitle": "USA · 1960s · all about the pocket and 'the one'",
+    "whatMakesIt": "The groove, with a heavy accent on beat 1 ('the one') and syncopated bass.",
+    "listenFor": "Punchy kick on beat 1, crisp snare ghost hits, tight brass stabs, and interlocking bass.",
+    "patternName": "Heavy 'one' funk groove",
+    "bpm": 108,
+    "swing": 0.1,
+    "tracks": [
+      { "id": "hihat", "label": "Hi-hat", "steps": [1, 1, 1, 1, 1, 1, 1, 1] },
+      { "id": "snare", "label": "Snare", "steps": [0, 0, 1, 0, 0, 1, 1, 0] },
+      { "id": "kick", "label": "Kick", "steps": [1, 0, 0, 1, 0, 0, 0, 1] }
+    ],
+    "history": "Pioneered by James Brown and his bands, funk shifted focus from melody and chords to pure rhythmic groove and bass lines."
+  },
+  {
+    "id": "hip-hop",
+    "name": "Hip-hop",
+    "subtitle": "The Bronx, New York · 1970s · turntables, breaks, and flow",
+    "whatMakesIt": "The rapper's rhythmic flow locking tightly into a head-nodding drum break.",
+    "listenFor": "Punchy kick-and-snare boom-bap, looped samples, and creative rhymes riding the beat.",
+    "patternName": "Classic boom-bap pattern",
+    "bpm": 92,
+    "swing": 0.15,
+    "tracks": [
+      { "id": "hihat", "label": "Hi-hat", "steps": [1, 1, 1, 1, 1, 1, 1, 1] },
+      { "id": "snare", "label": "Snare", "steps": [0, 0, 1, 0, 0, 0, 1, 0] },
+      { "id": "kick", "label": "Kick", "steps": [1, 0, 0, 1, 1, 0, 0, 0] }
+    ],
+    "history": "Started at Bronx block parties by DJs looping funk drum breaks, hip-hop grew into a global culture centered on rhythm, sampling, and storytelling."
+  },
+  {
+    "id": "rnb",
+    "name": "R&B",
+    "subtitle": "USA · 1940s–present · smooth vocals over soulful grooves",
+    "whatMakesIt": "Warm, expressive singing paired with lush chords and a relaxed pocket.",
+    "listenFor": "Silky vocal runs, warm electric piano chords, deep bass, and slightly laid-back drums.",
+    "patternName": "Laid-back R&B pocket",
+    "bpm": 88,
+    "swing": 0.22,
+    "tracks": [
+      { "id": "hihat", "label": "Hi-hat", "steps": [1, 0, 1, 1, 1, 0, 1, 0] },
+      { "id": "snare", "label": "Snare", "steps": [0, 0, 1, 0, 0, 0, 1, 0] },
+      { "id": "kick", "label": "Kick", "steps": [1, 0, 0, 0, 0, 1, 0, 0] }
+    ],
+    "history": "Short for 'Rhythm and Blues', R&B evolved from soulful 1950s bands into smooth modern neo-soul blending jazz harmony with hip-hop drums."
+  },
+  {
+    "id": "afrobeats",
+    "name": "Afrobeats",
+    "subtitle": "West Africa (Nigeria & Ghana) · 2000s–present · infectious syncopation",
+    "whatMakesIt": "Off-kilter, danceable shaker and drum accents that weave around a steady pulse.",
+    "listenFor": "Rolling percussion, bouncy basslines, bright guitar/synth melodies, and warm vocals.",
+    "patternName": "Syncopated Afrobeats bounce",
+    "bpm": 106,
+    "swing": 0.12,
+    "tracks": [
+      { "id": "hihat", "label": "Shaker", "steps": [1, 1, 0, 1, 1, 1, 0, 1] },
+      { "id": "snare", "label": "Rim", "steps": [0, 0, 0, 1, 0, 0, 1, 0] },
+      { "id": "kick", "label": "Kick", "steps": [1, 0, 0, 0, 1, 0, 0, 0] }
+    ],
+    "history": "Blending West African rhythms, highlife, Afrobeat, dancehall, and hip-hop, modern Afrobeats became one of the biggest global dance sounds."
+  },
+  {
+    "id": "classical",
+    "name": "Classical",
+    "subtitle": "Europe · centuries old · orchestral themes and dynamics",
+    "whatMakesIt": "How short musical themes develop over time, and dramatic loud-vs-soft contrast.",
+    "listenFor": "Strings, winds, and brass passing a melody around without a constant drum kit.",
+    "patternName": "Stately timpani / march pulse",
+    "bpm": 102,
+    "swing": 0,
+    "tracks": [
+      { "id": "hihat", "label": "Pulse", "steps": [1, 0, 1, 0, 1, 0, 1, 0] },
+      { "id": "snare", "label": "Accent", "steps": [0, 0, 0, 0, 1, 0, 0, 0] },
+      { "id": "kick", "label": "Timpani", "steps": [1, 0, 0, 0, 0, 0, 1, 0] }
+    ],
+    "history": "Spanning Baroque, Classical, and Romantic eras, orchestral music tells stories purely through melody, harmony, and changing volume."
   }
 ]

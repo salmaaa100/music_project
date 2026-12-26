@@ -37,6 +37,18 @@
     ]
   },
   {
+    "id": "peter-tosh",
+    "name": "Peter Tosh",
+    "genre": "Reggae",
+    "origin": "Jamaica · 1960s–1980s",
+    "accent": "#14532d",
+    "listenFor": "Sharp, driving rhythm guitar and bold baritone vocals.",
+    "songs": [
+      { "title": "Legalize It", "year": "1976" },
+      { "title": "Equal Rights", "year": "1977" }
+    ]
+  },
+  {
     "id": "ella-fitzgerald",
     "name": "Ella Fitzgerald",
     "genre": "Jazz",
@@ -74,6 +86,18 @@
     ]
   },
   {
+    "id": "john-coltrane",
+    "name": "John Coltrane",
+    "genre": "Jazz",
+    "origin": "USA · 1950s–1960s",
+    "accent": "#4338ca",
+    "listenFor": "Warm, soaring tenor saxophone solos full of harmonic exploration.",
+    "songs": [
+      { "title": "Giant Steps", "year": "1960" },
+      { "title": "My Favorite Things", "year": "1961" }
+    ]
+  },
+  {
     "id": "frankie-knuckles",
     "name": "Frankie Knuckles",
     "genre": "House",
@@ -107,6 +131,18 @@
     "songs": [
       { "title": "10%", "year": "2019" },
       { "title": "Glowed Up", "year": "2016" }
+    ]
+  },
+  {
+    "id": "daft-punk",
+    "name": "Daft Punk",
+    "genre": "House",
+    "origin": "France · 1993–2021",
+    "accent": "#0369a1",
+    "listenFor": "Filtered disco loops, robotic vocals, and irresistible four-on-the-floor bounce.",
+    "songs": [
+      { "title": "One More Time", "year": "2000" },
+      { "title": "Around the World", "year": "1997" }
     ]
   },
   {
@@ -182,6 +218,18 @@
     ]
   },
   {
+    "id": "prince",
+    "name": "Prince",
+    "genre": "Funk",
+    "origin": "USA · 1978–2016",
+    "accent": "#9333ea",
+    "listenFor": "Crisp funk guitar chops, punchy synths, and bold falsetto vocals.",
+    "songs": [
+      { "title": "Kiss", "year": "1986" },
+      { "title": "Purple Rain", "year": "1984" }
+    ]
+  },
+  {
     "id": "queen",
     "name": "Queen",
     "genre": "Rock",
@@ -218,6 +266,18 @@
     ]
   },
   {
+    "id": "the-beatles",
+    "name": "The Beatles",
+    "genre": "Rock",
+    "origin": "Liverpool, UK · 1960–1970",
+    "accent": "#dc2626",
+    "listenFor": "Catchy vocal melodies, inventive chord shifts, and crisp tambourine/snare drive.",
+    "songs": [
+      { "title": "Come Together", "year": "1969" },
+      { "title": "Here Comes the Sun", "year": "1969" }
+    ]
+  },
+  {
     "id": "lauryn-hill",
     "name": "Lauryn Hill",
     "genre": "Hip-hop",
@@ -251,6 +311,90 @@
     "songs": [
       { "title": "N.Y. State of Mind", "year": "1994" },
       { "title": "The World Is Yours", "year": "1994" }
+    ]
+  },
+  {
+    "id": "outkast",
+    "name": "OutKast",
+    "genre": "Hip-hop",
+    "origin": "Atlanta, USA · 1992–2007",
+    "accent": "#6b21a8",
+    "listenFor": "Bouncy Southern drums mixed with live funk, horns, and playful hooks.",
+    "songs": [
+      { "title": "Ms. Jackson", "year": "2000" },
+      { "title": "Hey Ya!", "year": "2003" }
+    ]
+  },
+  {
+    "id": "aretha-franklin",
+    "name": "Aretha Franklin",
+    "genre": "R&B",
+    "origin": "USA · 1956–2018",
+    "accent": "#db2777",
+    "listenFor": "Gospel-powered vocals soaring over crisp piano and tight horn sections.",
+    "songs": [
+      { "title": "Respect", "year": "1967" },
+      { "title": "Say a Little Prayer", "year": "1968" }
+    ]
+  },
+  {
+    "id": "frank-ocean",
+    "name": "Frank Ocean",
+    "genre": "R&B",
+    "origin": "USA · 2010s–present",
+    "accent": "#ec4899",
+    "listenFor": "Intimate storytelling, warm atmospheric synths, and unexpected chord changes.",
+    "songs": [
+      { "title": "Thinkin Bout You", "year": "2012" },
+      { "title": "Pink + White", "year": "2016" }
+    ]
+  },
+  {
+    "id": "sade",
+    "name": "Sade",
+    "genre": "R&B",
+    "origin": "UK · 1982–present",
+    "accent": "#be185d",
+    "listenFor": "Silky, unhurried alto voice gliding over warm saxophone and bass.",
+    "songs": [
+      { "title": "Smooth Operator", "year": "1984" },
+      { "title": "No Ordinary Love", "year": "1992" }
+    ]
+  },
+  {
+    "id": "burna-boy",
+    "name": "Burna Boy",
+    "genre": "Afrobeats",
+    "origin": "Nigeria · 2012–present",
+    "accent": "#059669",
+    "listenFor": "Rich Afro-fusion drums, warm horn lines, and hypnotic melodic chants.",
+    "songs": [
+      { "title": "Last Last", "year": "2022" },
+      { "title": "Ye", "year": "2018" }
+    ]
+  },
+  {
+    "id": "wizkid",
+    "name": "Wizkid",
+    "genre": "Afrobeats",
+    "origin": "Nigeria · 2009–present",
+    "accent": "#10b981",
+    "listenFor": "Laid-back syncopated bounce, smooth guitar plucks, and breezy vocals.",
+    "songs": [
+      { "title": "Essence", "year": "2020" },
+      { "title": "Ojuelegba", "year": "2014" }
+    ]
+  },
+  {
+    "id": "tems",
+    "name": "Tems",
+    "genre": "Afrobeats",
+    "origin": "Nigeria · 2018–present",
+    "accent": "#0d9488",
+    "listenFor": "Deep, soulful vocal tone floating gently over minimal rolling percussion.",
+    "songs": [
+      { "title": "Free Mind", "year": "2020" },
+      { "title": "Higher", "year": "2020" }
     ]
   },
   {
