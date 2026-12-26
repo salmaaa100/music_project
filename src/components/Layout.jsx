@@ -6,7 +6,13 @@ const NAV_ITEMS = [
   { id: 'rhythm', label: 'Rhythm' },
 ]
 
-export default function Layout({ page, onNavigate, children }) {
+export default function Layout({
+  page,
+  user,
+  onNavigate,
+  onLogout,
+  children,
+}) {
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -31,6 +37,27 @@ export default function Layout({ page, onNavigate, children }) {
                 {item.label}
               </button>
             ))}
+
+            {user ? (
+              <div className="auth-nav">
+                <span className="user-pill">{user.username}</span>
+                <button
+                  type="button"
+                  className="btn-outline btn-sm"
+                  onClick={onLogout}
+                >
+                  Log out
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className={`btn-soft btn-sm ${page === 'auth' ? 'active' : ''}`}
+                onClick={() => onNavigate('auth')}
+              >
+                Sign in
+              </button>
+            )}
           </nav>
         </div>
       </header>

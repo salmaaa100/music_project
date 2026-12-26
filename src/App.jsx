@@ -1,19 +1,74 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Layout from './components/Layout'
+import AuthPage from './pages/AuthPage'
 import EarTrainingPage from './pages/EarTrainingPage'
 import GenresPage from './pages/GenresPage'
 import HomePage from './pages/HomePage'
 import ReadNotesPage from './pages/ReadNotesPage'
 import RhythmPage from './pages/RhythmPage'
+import {
+  fetchCurrentUser,
+  logoutAccount,
+  syncProgressToServer,
+} from './lib/api'
 import { loadProgress, saveProgress } from './lib/progress'
 
 export default function App() {
   const [page, setPage] = useState('home')
+  const [user, setUser] = useState(null)
   const [progress, setProgress] = useState(() => loadProgress())
+  const skipNextSyncRef = useRef(true)
+
+  useEffect(() => {
+    let active = true
+    fetchCurrentUser()
+      .then((data) => {
+        if (!active) return
+        skipNextSyncRef.current = true
+        setUser(data.user)
+        if (data.progress) {
+          setProgress(data.progress)
+        }
+      })
+      .catch(() => {
+        // Guest mode or backend offline — fall back to localStorage
+      })
+    return () => {
+      active = false
+    }
+  }, [])
 
   useEffect(() => {
     saveProgress(progress)
-  }, [progress])
+
+    if (!user) return
+    if (skipNextSyncRef.current) {
+      skipNextSyncRef.current = false
+      return
+    }
+    syncProgressToServer(progress).catch(() => {
+      // Keep local progress if a transient network error occurs
+    })
+  }, [progress, user])
+
+  const handleAuthenticated = useCallback((nextUser, serverProgress) => {
+    skipNextSyncRef.current = true
+    setUser(nextUser)
+    if (serverProgress) {
+      setProgress(serverProgress)
+    }
+    setPage('home')
+  }, [])
+
+  const handleLogout = useCallback(async () => {
+    try {
+      await logoutAccount()
+    } catch {
+      // Still clear client session state
+    }
+    setUser(null)
+    setPage('home')
+  }, [])
 
   const handleReadComplete = useCallback((score, total) => {
     setProgress((prev) => ({
@@ -74,9 +129,21 @@ export default function App() {
   }, [])
 
   return (
-    <Layout page={page} onNavigate={setPage}>
+    <Layout
+      page={page}
+      user={user}
+      onNavigate={setPage}
+      onLogout={handleLogout}
+    >
       {page === 'home' && (
         <HomePage progress={progress} onNavigate={setPage} />
+      )}
+      {page === 'auth' && (
+        <AuthPage
+          guestProgress={progress}
+          onAuthenticated={handleAuthenticated}
+          onCancel={() => setPage('home')}
+        />
       )}
       {page === 'read' && <ReadNotesPage onComplete={handleReadComplete} />}
       {page === 'ear' && <EarTrainingPage onComplete={handleEarComplete} />}
