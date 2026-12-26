@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bob-marley",
+    "name": "Bob Marley",
+    "genre": "Reggae",
+    "origin": "Jamaica · 1960s–1980s",
+    "listenFor": "Relaxed one-drop drums, warm bass you can hum, and off-beat guitar chops.",
+    "songs": [
+      { "title": "Three Little Birds", "year": "1977" },
+      { "title": "One Love", "year": "1977" },
+      { "title": "Is This Love", "year": "1978" }
+    ]
+  },
+  {
+    "id": "jimmy-cliff",
+    "name": "Jimmy Cliff",
+    "genre": "Reggae",
+    "origin": "Jamaica · 1960s–present",
+    "listenFor": "Bright organ bounce and joyful, sing-along melodies.",
+    "songs": [
+      { "title": "Many Rivers to Cross", "year": "1969" },
+      { "title": "The Harder They Come", "year": "1972" }
+    ]
+  },
+  {
+    "id": "ella-fitzgerald",
+    "name": "Ella Fitzgerald",
+    "genre": "Jazz",
+    "origin": "USA · 1930s–1990s",
+    "listenFor": "Effortless swing feel and playful improvised 'scat' singing.",
+    "songs": [
+      { "title": "Dream a Little Dream of Me", "year": "1968" },
+      { "title": "Summertime", "year": "1958" },
+      { "title": "Cheek to Cheek", "year": "1956" }
+    ]
+  },
+  {
+    "id": "miles-davis",
+    "name": "Miles Davis",
+    "genre": "Jazz",
+    "origin": "USA · 1940s–1990s",
+    "listenFor": "Cool, spacious trumpet phrasing and smooth walking bass.",
+    "songs": [
+      { "title": "So What", "year": "1959" },
+      { "title": "Blue in Green", "year": "1959" }
+    ]
+  },
+  {
+    "id": "frankie-knuckles",
+    "name": "Frankie Knuckles",
+    "genre": "House",
+    "origin": "Chicago, USA · 1980s–2010s",
+    "listenFor": "Steady four-on-the-floor kick drum around 120–125 BPM with soulful chords.",
+    "songs": [
+      { "title": "Your Love", "year": "1987" },
+      { "title": "The Whistle Song", "year": "1991" }
+    ]
+  },
+  {
+    "id": "disclosure",
+    "name": "Disclosure",
+    "genre": "House",
+    "origin": "UK · 2010s–present",
+    "listenFor": "Crisp off-beat hi-hats, warm synth bass, and modern pop vocals.",
+    "songs": [
+      { "title": "Latch (feat. Sam Smith)", "year": "2012" },
+      { "title": "White Noise (feat. AlunaGeorge)", "year": "2013" }
+    ]
+  },
+  {
+    "id": "bb-king",
+    "name": "B.B. King",
+    "genre": "Blues",
+    "origin": "USA · 1940s–2010s",
+    "listenFor": "Expressive bent 'blue' notes and call-and-answer between voice and guitar.",
+    "songs": [
+      { "title": "The Thrill Is Gone", "year": "1969" },
+      { "title": "Everyday I Have the Blues", "year": "1955" }
+    ]
+  },
+  {
+    "id": "james-brown",
+    "name": "James Brown",
+    "genre": "Funk",
+    "origin": "USA · 1950s–2000s",
+    "listenFor": "Heavy beat 1 ('the one'), tight horn stabs, and unstoppable groove.",
+    "songs": [
+      { "title": "I Got You (I Feel Good)", "year": "1965" },
+      { "title": "Get Up (I Feel Like Being a) Sex Machine", "year": "1970" }
+    ]
+  },
+  {
+    "id": "stevie-wonder",
+    "name": "Stevie Wonder",
+    "genre": "Funk",
+    "origin": "USA · 1960s–present",
+    "listenFor": "Bouncing electric piano/clavinet riffs and infectious syncopation.",
+    "songs": [
+      { "title": "Superstition", "year": "1972" },
+      { "title": "Sir Duke", "year": "1976" }
+    ]
+  },
+  {
+    "id": "queen",
+    "name": "Queen",
+    "genre": "Rock",
+    "origin": "UK · 1970s–1990s",
+    "listenFor": "Strong backbeat on 2 and 4, layered vocal harmonies, and big guitar energy.",
+    "songs": [
+      { "title": "Bohemian Rhapsody", "year": "1975" },
+      { "title": "Don't Stop Me Now", "year": "1978" }
+    ]
+  },
+  {
+    "id": "lauryn-hill",
+    "name": "Lauryn Hill",
+    "genre": "Hip-hop",
+    "origin": "USA · 1990s–present",
+    "listenFor": "Sharp lyrical flow locked tightly into the drum beat with soulful melodies.",
+    "songs": [
+      { "title": "Doo Wop (That Thing)", "year": "1998" },
+      { "title": "Everything Is Everything", "year": "1998" }
+    ]
+  },
+  {
+    "id": "kendrick-lamar",
+    "name": "Kendrick Lamar",
+    "genre": "Hip-hop",
+    "origin": "USA · 2010s–present",
+    "listenFor": "Rhythmic storytelling, jazz-influenced chords, and dynamic flow changes.",
+    "songs": [
+      { "title": "Alright", "year": "2015" },
+      { "title": "HUMBLE.", "year": "2017" }
+    ]
+  },
+  {
+    "id": "beethoven",
+    "name": "Ludwig van Beethoven",
+    "genre": "Classical",
+    "origin": "Germany / Austria · 1790s–1820s",
+    "listenFor": "Short motifs that grow into huge themes and dramatic loud-vs-soft contrast.",
+    "songs": [
+      { "title": "Symphony No. 5 (1st movement)", "year": "1808" },
+      { "title": "Für Elise", "year": "1810" }
+    ]
+  },
+  {
+    "id": "clara-schumann",
+    "name": "Clara Schumann",
+    "genre": "Classical",
+    "origin": "Germany · 1830s–1890s",
+    "listenFor": "Singing piano melodies with expressive, shifting dynamics.",
+    "songs": [
+      { "title": "Piano Trio in G minor, Op. 17", "year": "1846" },
+      { "title": "Three Romances, Op. 11", "year": "1839" }
+    ]
+  }
+]

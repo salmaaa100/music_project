@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Layout from './components/Layout'
+import ArtistsPage from './pages/ArtistsPage'
 import AuthPage from './pages/AuthPage'
 import CoachPage from './pages/CoachPage'
 import EarTrainingPage from './pages/EarTrainingPage'
@@ -19,6 +20,7 @@ import { loadProgress, saveProgress } from './lib/progress'
 
 export default function App() {
   const [page, setPage] = useState('home')
+  const [artistGenre, setArtistGenre] = useState('All')
   const [user, setUser] = useState(null)
   const [progress, setProgress] = useState(() => loadProgress())
   const [profile, setProfile] = useState(() => loadProfile())
@@ -162,11 +164,19 @@ export default function App() {
     })
   }, [])
 
+  const handleExploreArtists = useCallback((genreName) => {
+    setArtistGenre(genreName || 'All')
+    setPage('artists')
+  }, [])
+
   return (
     <Layout
       page={page}
       user={user}
-      onNavigate={setPage}
+      onNavigate={(nextPage) => {
+        if (nextPage === 'artists') setArtistGenre('All')
+        setPage(nextPage)
+      }}
       onLogout={handleLogout}
     >
       {page === 'home' && (
@@ -193,10 +203,22 @@ export default function App() {
           onNavigate={setPage}
         />
       )}
+      {page === 'artists' && (
+        <ArtistsPage
+          key={artistGenre}
+          profile={profile}
+          initialGenre={artistGenre}
+        />
+      )}
       {page === 'coach' && <CoachPage profile={profile} />}
       {page === 'read' && <ReadNotesPage onComplete={handleReadComplete} />}
       {page === 'ear' && <EarTrainingPage onComplete={handleEarComplete} />}
-      {page === 'genres' && <GenresPage onVisitGenre={handleVisitGenre} />}
+      {page === 'genres' && (
+        <GenresPage
+          onVisitGenre={handleVisitGenre}
+          onExploreArtists={handleExploreArtists}
+        />
+      )}
       {page === 'rhythm' && (
         <RhythmPage
           onTapTempo={handleTapTempo}

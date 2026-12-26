@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import Mascot from '../components/Mascot'
+import { ENCOURAGING_QUOTES } from '../components/PipBubble'
 import Quiz from '../components/Quiz'
 import StaffDisplay from '../components/StaffDisplay'
 import WaveformPlayer from '../components/WaveformPlayer'
@@ -17,7 +18,25 @@ export default function CoachPage({ profile }) {
   const [messages, setMessages] = useState([WELCOME_MESSAGE])
   const [input, setInput] = useState('')
   const [botMood, setBotMood] = useState('happy')
+  const [cheerCount, setCheerCount] = useState(0)
   const bottomRef = useRef(null)
+
+  function handleCheerPip() {
+    const line = ENCOURAGING_QUOTES[cheerCount % ENCOURAGING_QUOTES.length]
+    setCheerCount((c) => c + 1)
+    setBotMood('celebrate')
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: `cheer-${Date.now()}`,
+        role: 'bot',
+        mood: 'celebrate',
+        text: line,
+      },
+    ])
+    scrollToBottom()
+    window.setTimeout(() => setBotMood('happy'), 1400)
+  }
 
   function scrollToBottom() {
     window.setTimeout(() => {
@@ -97,7 +116,16 @@ export default function CoachPage({ profile }) {
   return (
     <div>
       <div className="coach-header">
-        <Mascot mood={botMood} size={68} accessory={profile.accessory} />
+        <button
+          type="button"
+          className="pip-tap-btn"
+          onClick={handleCheerPip}
+          title="Tap Pip for encouragement!"
+          aria-label="Tap Pip for an encouraging message"
+        >
+          <Mascot mood={botMood} size={68} accessory={profile.accessory} />
+          <span className="pip-tap-hint">Tap for hype!</span>
+        </button>
         <div>
           <h1 className="page-title" style={{ marginBottom: 2 }}>
             Pip&apos;s Quiz Coach

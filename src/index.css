@@ -1276,6 +1276,187 @@ button.user-pill {
   cursor: pointer;
 }
 
+/* Interactive Pip Bubble */
+.pip-bubble-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.pip-speech {
+  position: relative;
+  max-width: 225px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--accent-border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 22px rgba(24, 24, 27, 0.06);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pip-speech.pop {
+  transform: scale(1.06) rotate(-1deg);
+}
+
+.pip-speech-text {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.38;
+}
+
+.pip-speech-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  transition: transform 0.16s ease;
+}
+
+.pip-speech-link:hover {
+  transform: translateX(3px);
+}
+
+.pip-tap-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  padding: 2px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pip-tap-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.pip-tap-btn:active,
+.pip-tap-btn.pop {
+  transform: scale(0.92) rotate(4deg);
+}
+
+.pip-tap-hint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+/* Artists & Songs Page */
+.artists-toolbar {
+  margin-bottom: 14px;
+}
+
+.artists-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.artist-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.artist-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  box-shadow: 0 14px 28px rgba(24, 24, 27, 0.08);
+}
+
+.artist-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.artist-name {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.artist-origin {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.artist-listen-for {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #374151;
+}
+
+.song-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.song-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.song-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.song-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.song-year {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.listen-link {
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  white-space: nowrap;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, color 0.18s ease;
+}
+
+.listen-link:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.04);
+}
+
 /* Mobile responsiveness */
 @media (max-width: 720px) {
   .topbar-inner {
@@ -1297,7 +1478,8 @@ button.user-pill {
 
   .path-grid,
   .info-grid,
-  .customize-grid {
+  .customize-grid,
+  .artists-grid {
     grid-template-columns: 1fr;
   }
 

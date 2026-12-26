@@ -1,4 +1,4 @@
-import Mascot from '../components/Mascot'
+import PipBubble from '../components/PipBubble'
 import { calculateXP, getLevelFromXP } from '../lib/profile'
 import { getNextStep, getPercent } from '../lib/progress'
 
@@ -65,15 +65,12 @@ export default function HomePage({ progress, profile, onNavigate }) {
             <span className="stat-pill">Goal: {profile.dailyGoalMinutes} min/day</span>
           </div>
         </div>
-        <button
-          type="button"
-          className="mascot-cta"
-          onClick={() => onNavigate('coach')}
-          title="Ask Pip for a custom quiz"
-        >
-          <Mascot mood="happy" size={86} accessory={profile.accessory} />
-          <span className="mascot-cta-label">Ask Pip for a quiz!</span>
-        </button>
+        <PipBubble
+          accessory={profile.accessory}
+          size={84}
+          ctaLabel="Ask Pip for a quiz"
+          onCtaClick={() => onNavigate('coach')}
+        />
       </div>
 
       <div className="path-grid">
@@ -113,6 +110,13 @@ export default function HomePage({ progress, profile, onNavigate }) {
           onClick={() => onNavigate('coach')}
         >
           Open Quiz Coach
+        </button>
+        <button
+          type="button"
+          className="btn-outline"
+          onClick={() => onNavigate('artists')}
+        >
+          Singers &amp; Songs →
         </button>
       </div>
     </div>

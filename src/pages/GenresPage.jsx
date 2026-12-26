@@ -3,7 +3,7 @@ import * as Tone from 'tone'
 import genresData from '../data/genres.json'
 import { createDrumKit, startAudioContext } from '../lib/audio'
 
-export default function GenresPage({ onVisitGenre }) {
+export default function GenresPage({ onVisitGenre, onExploreArtists }) {
   const [selectedId, setSelectedId] = useState(genresData[0].id)
   const genre = genresData.find((g) => g.id === selectedId) || genresData[0]
 
@@ -157,6 +157,15 @@ export default function GenresPage({ onVisitGenre }) {
             <span aria-hidden="true">{isPlaying ? '■' : '▶'}</span>
             {isPlaying ? 'Stop pattern' : 'Play pattern'}
           </button>
+          {onExploreArtists && (
+            <button
+              type="button"
+              className="btn-soft"
+              onClick={() => onExploreArtists(genre.name)}
+            >
+              See {genre.name} singers &amp; songs →
+            </button>
+          )}
           <span className="bpm-note">
             {genre.bpm} BPM · tap any block to experiment
           </span>

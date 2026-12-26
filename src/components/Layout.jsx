@@ -3,6 +3,7 @@ const NAV_ITEMS = [
   { id: 'read', label: 'Read' },
   { id: 'ear', label: 'Ear' },
   { id: 'genres', label: 'Genres' },
+  { id: 'artists', label: 'Artists' },
   { id: 'rhythm', label: 'Rhythm' },
   { id: 'coach', label: 'Coach' },
   { id: 'profile', label: 'Profile' },
