@@ -176,31 +176,108 @@ button:focus-visible {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   background: none;
   border: none;
-  padding: 0;
+  padding: 4px 6px 4px 0;
   color: var(--accent);
   font-weight: 800;
-  font-size: 1.12rem;
-  letter-spacing: -0.02em;
+  font-size: 1.18rem;
+  letter-spacing: -0.03em;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.brand:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.brand:active {
+  transform: scale(0.97);
 }
 
 .brand-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
   background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   color: #ffffff;
-  font-size: 1rem;
-  box-shadow: 0 4px 12px rgba(76, 66, 217, 0.25);
+  box-shadow: 0 6px 16px var(--accent-border);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.brand:hover .brand-badge {
+  transform: rotate(-6deg) scale(1.08);
+  box-shadow: 0 8px 22px var(--accent-border);
+}
+
+/* Dynamic equalizer logo bars */
+.eq-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  height: 18px;
+}
+
+.eq-bar {
+  width: 3px;
+  border-radius: 999px;
+  background: #ffffff;
+  animation: eq-dance 1.35s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.eq-bar.b1 {
+  height: 9px;
+  animation-delay: 0s;
+}
+
+.eq-bar.b2 {
+  height: 15px;
+  animation-delay: 0.18s;
+}
+
+.eq-bar.b3 {
+  height: 18px;
+  animation-delay: 0.34s;
+}
+
+.eq-bar.b4 {
+  height: 13px;
+  animation-delay: 0.12s;
+}
+
+.eq-bar.b5 {
+  height: 8px;
+  animation-delay: 0.26s;
+}
+
+.brand:hover .eq-bar {
+  animation-duration: 0.55s;
+}
+
+@keyframes eq-dance {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.1);
+    opacity: 1;
+  }
 }
 
 .brand-text {
-  background: linear-gradient(135deg, var(--accent), #18181b);
+  color: #18181b;
+  transition: letter-spacing 0.2s ease;
+}
+
+.brand-text-accent {
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -209,26 +286,62 @@ button:focus-visible {
 .nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 6px;
 }
 
 .nav-link {
-  background: none;
+  position: relative;
+  background: transparent;
   border: none;
-  padding: 6px 2px;
-  font-size: 0.92rem;
-  font-weight: 500;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 0.91rem;
+  font-weight: 600;
   color: var(--text-muted);
-  transition: color 0.15s ease;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .nav-link:hover {
-  color: var(--text);
+  color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-link:active {
+  transform: translateY(0) scale(0.95);
 }
 
 .nav-link.active {
   color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-border);
   font-weight: 700;
+}
+
+.nav-link.active::after {
+  transform: scaleX(1);
 }
 
 .main-content {
@@ -426,11 +539,24 @@ button:focus-visible {
   font-weight: 600;
   color: var(--text);
   text-align: center;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease;
 }
 
 .option-btn:hover:not(:disabled) {
   border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(24, 24, 27, 0.06);
+}
+
+.option-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
 }
 
 .option-btn:disabled {
@@ -559,18 +685,31 @@ button:focus-visible {
   padding: 8px 18px;
   font-size: 0.92rem;
   font-weight: 600;
-  transition: all 0.15s ease;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease;
 }
 
 .pill-tab:hover {
-  color: var(--text);
-  border-color: #c7c4ba;
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(24, 24, 27, 0.06);
+}
+
+.pill-tab:active {
+  transform: translateY(0) scale(0.95);
 }
 
 .pill-tab.active {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   border-color: var(--accent);
   color: #ffffff;
+  box-shadow: 0 6px 16px var(--accent-border);
 }
 
 .info-grid {
@@ -1203,7 +1342,8 @@ button.user-pill {
 @media (prefers-reduced-motion: reduce) {
   .glow-orb,
   .floating-note,
-  .mascot-wrap {
+  .mascot-wrap,
+  .eq-bar {
     animation: none;
   }
 }

@@ -55,9 +55,20 @@ export default function Layout({
             type="button"
             className="brand"
             onClick={() => onNavigate('home')}
+            aria-label="VibeMode home"
           >
-            <span className="brand-badge" aria-hidden="true">♫</span>
-            <span className="brand-text">VibeMode</span>
+            <span className="brand-badge" aria-hidden="true">
+              <span className="eq-logo">
+                <span className="eq-bar b1" />
+                <span className="eq-bar b2" />
+                <span className="eq-bar b3" />
+                <span className="eq-bar b4" />
+                <span className="eq-bar b5" />
+              </span>
+            </span>
+            <span className="brand-text">
+              Vibe<span className="brand-text-accent">Mode</span>
+            </span>
           </button>
 
           <nav className="nav" aria-label="Main navigation">
