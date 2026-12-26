@@ -70,3 +70,4 @@ src/
 ## Content editing
 
 All quiz questions and genre patterns live in `src/data/*.json`, so you can add or edit questions without changing component code.
+"# music_project" 
