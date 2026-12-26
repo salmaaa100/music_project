@@ -230,8 +230,17 @@ export default function InstrumentsPage({ profile }) {
             <p className="artist-listen-for">
               <strong>Why start here:</strong> {inst.whyChoose}
             </p>
+            {inst.firstSong && (
+              <p className="artist-listen-for">
+                <strong>First song to try:</strong> {inst.firstSong}
+              </p>
+            )}
 
             <div className="badge-row">
+              <span className="stat-pill">
+                {'★'.repeat(inst.difficulty || 1)}
+                {'☆'.repeat(3 - (inst.difficulty || 1))}
+              </span>
               <span className="solfege-chip">{inst.budget}</span>
               <span className="solfege-chip">{inst.volume}</span>
             </div>

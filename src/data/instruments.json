@@ -4,11 +4,13 @@
     "name": "Piano / Keyboard",
     "family": "Keys",
     "accent": "#4c42d9",
+    "difficulty": 1,
     "beginnerLevel": "Very easy to start",
     "budget": "$100–$400 (digital keyboard)",
     "volume": "Can use headphones",
     "sound": "Percussive, rich, and crystal clear — every note is laid out in a straight line.",
     "whyChoose": "Best for learning chords, reading notes (C D E / Do Re Mi), and writing songs.",
+    "firstSong": "Für Elise (intro) or Let It Be",
     "genres": ["Classical", "Jazz", "R&B", "House", "Pop"]
   },
   {
@@ -16,11 +18,13 @@
     "name": "Electric Piano",
     "family": "Keys",
     "accent": "#6d28d9",
+    "difficulty": 1,
     "beginnerLevel": "Very easy to start",
     "budget": "$150–$600",
     "volume": "Headphone-friendly",
     "sound": "Softer, warmer, and bell-like compared to an acoustic piano.",
     "whyChoose": "Gives instant neo-soul, jazz, and lo-fi warmth right out of the box.",
+    "firstSong": "Just the Two of Us (chords)",
     "genres": ["R&B", "Jazz", "Funk", "Hip-hop"]
   },
   {
@@ -28,11 +32,13 @@
     "name": "Acoustic Guitar",
     "family": "Strings",
     "accent": "#d97706",
+    "difficulty": 1,
     "beginnerLevel": "Easy to start",
     "budget": "$100–$300",
     "volume": "Medium (no amp needed)",
     "sound": "Woody, warm, and fades quickly after you pluck or strum.",
     "whyChoose": "Portable, affordable, and with just 4 chords you can play hundreds of songs.",
+    "firstSong": "Three Little Birds (Bob Marley)",
     "genres": ["Rock", "Reggae", "Blues", "Folk"]
   },
   {
@@ -40,11 +46,13 @@
     "name": "Electric Guitar",
     "family": "Strings",
     "accent": "#e11d48",
+    "difficulty": 1,
     "beginnerLevel": "Easy to start",
     "budget": "$150–$400 (starter kit)",
     "volume": "Quiet with headphones + mini amp",
     "sound": "Holds notes longer, bends smoothly, and can distort with grit.",
     "whyChoose": "Softer strings make it gentler on beginner fingertips than acoustic!",
+    "firstSong": "Come As You Are (Nirvana)",
     "genres": ["Rock", "Blues", "Funk", "Reggae"]
   },
   {
@@ -52,11 +60,13 @@
     "name": "Violin",
     "family": "Strings",
     "accent": "#be123c",
+    "difficulty": 3,
     "beginnerLevel": "Challenging at first",
     "budget": "$120–$350 (student outfit)",
     "volume": "Bright and carrying",
-    "sound": "High, bright, and singing when played with a bow.",
+    "sound": "Silky, soaring, and expressive when drawn with a bow.",
     "whyChoose": "Incredibly expressive and rewarding if you love melody and classical or folk.",
+    "firstSong": "Ode to Joy (Beethoven)",
     "genres": ["Classical", "Folk", "Film scores"]
   },
   {
@@ -64,11 +74,13 @@
     "name": "Cello",
     "family": "Strings",
     "accent": "#9f1239",
+    "difficulty": 2,
     "beginnerLevel": "Moderate",
     "budget": "$250–$600 (or rent)",
     "volume": "Warm and full",
-    "sound": "Low, warm, and deeply resonant — closest string sound to a human voice.",
-    "whyChoose": "Amazing if you love deep emotional lines without shrill high notes.",
+    "sound": "Deep, velvety, and deeply resonant — closest string sound to a human voice.",
+    "whyChoose": "Amazing if you love warm emotional lines without shrill high notes.",
+    "firstSong": "Bach Cello Suite No. 1 (opening)",
     "genres": ["Classical", "Film scores", "Indie"]
   },
   {
@@ -76,11 +88,13 @@
     "name": "Flute",
     "family": "Woodwind",
     "accent": "#0284c7",
+    "difficulty": 2,
     "beginnerLevel": "Moderate",
     "budget": "$120–$300",
     "volume": "Soft to medium",
     "sound": "Airy, light, and shimmering in the high register.",
     "whyChoose": "Lightweight, easy to carry, and teaches breath control fast.",
+    "firstSong": "Greensleeves",
     "genres": ["Classical", "Jazz", "Afrobeats"]
   },
   {
@@ -88,11 +102,13 @@
     "name": "Clarinet",
     "family": "Woodwind",
     "accent": "#0f766e",
+    "difficulty": 2,
     "beginnerLevel": "Moderate",
     "budget": "$150–$350",
     "volume": "Medium",
     "sound": "Round, woody, and smooth — goes much lower than the flute.",
     "whyChoose": "Versatile single-reed sound used in jazz, classical, and world music.",
+    "firstSong": "Summertime (Ella Fitzgerald)",
     "genres": ["Jazz", "Classical", "Blues"]
   },
   {
@@ -100,11 +116,13 @@
     "name": "Saxophone",
     "family": "Woodwind",
     "accent": "#ca8a04",
+    "difficulty": 2,
     "beginnerLevel": "Easy–Moderate",
     "budget": "$250–$600 (or rent)",
     "volume": "Loud and expressive",
     "sound": "Breathy, soulful, and voice-like with a warm reedy edge.",
     "whyChoose": "One of the most expressive solo instruments for jazz, funk, and R&B.",
+    "firstSong": "Careless Whisper (riff)",
     "genres": ["Jazz", "Funk", "R&B", "Afrobeats"]
   },
   {
@@ -112,11 +130,13 @@
     "name": "Trumpet",
     "family": "Brass",
     "accent": "#ea580c",
+    "difficulty": 2,
     "beginnerLevel": "Moderate",
     "budget": "$150–$400",
     "volume": "Loud (use a mute to practice)",
     "sound": "Sharp, bright, and brassy with punchy attack.",
     "whyChoose": "Only 3 valves to learn — great for jazz hooks, funk horns, and fanfares.",
+    "firstSong": "When the Saints Go Marching In",
     "genres": ["Jazz", "Funk", "Afrobeats", "Classical"]
   }
 ]

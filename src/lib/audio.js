@@ -35,41 +35,76 @@ export async function playInstrumentSample(instrument) {
   let durationMs = 2000
 
   if (instrument === 'violin') {
-    const filter = new Tone.Filter(3400, 'lowpass').toDestination()
-    const vibrato = new Tone.Vibrato(5.5, 0.18).connect(filter)
-    const synth = new Tone.Synth({
-      oscillator: { type: 'sawtooth' },
-      envelope: { attack: 0.12, decay: 0.15, sustain: 0.75, release: 0.35 },
-    }).connect(vibrato)
-    synth.volume.value = -10
+    const reverb = new Tone.Reverb({ decay: 1.5, wet: 0.25 }).toDestination()
+    const bodyEQ = new Tone.EQ3({ low: -4, mid: 3, high: 1, lowFrequency: 320, highFrequency: 2800 }).connect(reverb)
+    const filter = new Tone.Filter({ frequency: 2400, type: 'lowpass', Q: 1.2 }).connect(bodyEQ)
+    const vibrato = new Tone.Vibrato({ frequency: 5.4, depth: 0.08 }).connect(filter)
 
-    const notes = ['G4', 'B4', 'D5', 'G5']
-    notes.forEach((n, i) => synth.triggerAttackRelease(n, '0.42', now + i * 0.45))
-    durationMs = 1950
+    // Layered warm bowed string (fat sawtooth + subtle triangle fundamental)
+    const bow = new Tone.Synth({
+      oscillator: { type: 'fatsawtooth', count: 3, spread: 14 },
+      envelope: { attack: 0.22, decay: 0.2, sustain: 0.72, release: 0.52 },
+    }).connect(vibrato)
+    const core = new Tone.Synth({
+      oscillator: { type: 'triangle' },
+      envelope: { attack: 0.2, decay: 0.2, sustain: 0.8, release: 0.5 },
+    }).connect(vibrato)
+    bow.volume.value = -16
+    core.volume.value = -11
+
+    const notes = ['G4', 'A4', 'B4', 'D5', 'G5']
+    const times = [0, 0.42, 0.84, 1.26, 1.72]
+    notes.forEach((n, i) => {
+      const dur = i === notes.length - 1 ? 0.85 : 0.46
+      bow.triggerAttackRelease(n, dur, now + times[i])
+      core.triggerAttackRelease(n, dur, now + times[i])
+    })
+    durationMs = 2650
 
     window.setTimeout(() => {
-      synth.dispose()
+      bow.dispose()
+      core.dispose()
       vibrato.dispose()
       filter.dispose()
-    }, durationMs + 700)
+      bodyEQ.dispose()
+      reverb.dispose()
+    }, durationMs + 1600)
   } else if (instrument === 'cello') {
-    const filter = new Tone.Filter(780, 'lowpass').toDestination()
-    const vibrato = new Tone.Vibrato(4.2, 0.14).connect(filter)
-    const synth = new Tone.Synth({
-      oscillator: { type: 'sawtooth' },
-      envelope: { attack: 0.18, decay: 0.25, sustain: 0.8, release: 0.5 },
-    }).connect(vibrato)
-    synth.volume.value = -6
+    const reverb = new Tone.Reverb({ decay: 1.9, wet: 0.28 }).toDestination()
+    const bodyEQ = new Tone.EQ3({ low: 4, mid: 2, high: -6, lowFrequency: 180, highFrequency: 1400 }).connect(reverb)
+    const filter = new Tone.Filter({ frequency: 680, type: 'lowpass', Q: 1.1 }).connect(bodyEQ)
+    const vibrato = new Tone.Vibrato({ frequency: 4.3, depth: 0.06 }).connect(filter)
 
-    const notes = ['C2', 'G2', 'D3', 'C3']
-    notes.forEach((n, i) => synth.triggerAttackRelease(n, '0.48', now + i * 0.5))
-    durationMs = 2150
+    // Deep resonant wood body (warm low triangle + soft bowed harmonics)
+    const bow = new Tone.Synth({
+      oscillator: { type: 'fatsawtooth', count: 3, spread: 10 },
+      envelope: { attack: 0.26, decay: 0.28, sustain: 0.78, release: 0.65 },
+    }).connect(vibrato)
+    const core = new Tone.Synth({
+      oscillator: { type: 'triangle' },
+      envelope: { attack: 0.22, decay: 0.25, sustain: 0.88, release: 0.62 },
+    }).connect(vibrato)
+    bow.volume.value = -13
+    core.volume.value = -7
+
+    // Warm Bach-inspired rising/falling cello phrase
+    const notes = ['C2', 'G2', 'E3', 'D3', 'C3']
+    const times = [0, 0.48, 0.96, 1.44, 1.92]
+    notes.forEach((n, i) => {
+      const dur = i === notes.length - 1 ? 0.95 : 0.52
+      bow.triggerAttackRelease(n, dur, now + times[i])
+      core.triggerAttackRelease(n, dur, now + times[i])
+    })
+    durationMs = 2950
 
     window.setTimeout(() => {
-      synth.dispose()
+      bow.dispose()
+      core.dispose()
       vibrato.dispose()
       filter.dispose()
-    }, durationMs + 800)
+      bodyEQ.dispose()
+      reverb.dispose()
+    }, durationMs + 1900)
   } else if (instrument === 'clarinet') {
     const filter = new Tone.Filter(1200, 'lowpass').toDestination()
     const synth = new Tone.Synth({
