@@ -1,4 +1,4 @@
-# SoundBase
+# VibeMode
 
 A sound-first music learning web app built with React, Vite, VexFlow, Tone.js, and a Django backend for user authentication and synced progress.
 

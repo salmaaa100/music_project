@@ -1,5 +1,5 @@
 /**
- * Pip — SoundBase's friendly musical mascot.
+ * Pip — VibeMode's friendly musical mascot.
  * Uses CSS variables (--accent, --accent-hover) so it automatically
  * reflects the user's chosen profile theme color!
  */

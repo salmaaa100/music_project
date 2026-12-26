@@ -8,6 +8,17 @@ const NAV_ITEMS = [
   { id: 'profile', label: 'Profile' },
 ]
 
+const FLOATING_NOTES = [
+  { symbol: '♪', left: '6%', size: '1.6rem', delay: '0s', duration: '18s' },
+  { symbol: '♫', left: '16%', size: '2rem', delay: '3s', duration: '22s' },
+  { symbol: '♩', left: '28%', size: '1.4rem', delay: '7s', duration: '19s' },
+  { symbol: '𝄞', left: '42%', size: '2.2rem', delay: '2s', duration: '25s' },
+  { symbol: '♪', left: '58%', size: '1.5rem', delay: '5s', duration: '20s' },
+  { symbol: '♫', left: '72%', size: '2.1rem', delay: '1s', duration: '24s' },
+  { symbol: '♩', left: '84%', size: '1.4rem', delay: '6s', duration: '17s' },
+  { symbol: '♪', left: '93%', size: '1.8rem', delay: '4s', duration: '21s' },
+]
+
 export default function Layout({
   page,
   user,
@@ -17,6 +28,27 @@ export default function Layout({
 }) {
   return (
     <div className="app-shell">
+      <div className="ambient-bg" aria-hidden="true">
+        <div className="glow-orb orb-1" />
+        <div className="glow-orb orb-2" />
+        <div className="glow-orb orb-3" />
+        <div className="music-grid-pattern" />
+        {FLOATING_NOTES.map((note, idx) => (
+          <span
+            key={idx}
+            className="floating-note"
+            style={{
+              left: note.left,
+              fontSize: note.size,
+              animationDelay: note.delay,
+              animationDuration: note.duration,
+            }}
+          >
+            {note.symbol}
+          </span>
+        ))}
+      </div>
+
       <header className="topbar">
         <div className="topbar-inner">
           <button
@@ -24,8 +56,8 @@ export default function Layout({
             className="brand"
             onClick={() => onNavigate('home')}
           >
-            <span aria-hidden="true">♫</span>
-            <span>SoundBase</span>
+            <span className="brand-badge" aria-hidden="true">♫</span>
+            <span className="brand-text">VibeMode</span>
           </button>
 
           <nav className="nav" aria-label="Main navigation">
