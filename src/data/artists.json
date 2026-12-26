@@ -4,6 +4,7 @@
     "name": "Bob Marley",
     "genre": "Reggae",
     "origin": "Jamaica · 1960s–1980s",
+    "accent": "#16a34a",
     "listenFor": "Relaxed one-drop drums, warm bass you can hum, and off-beat guitar chops.",
     "songs": [
       { "title": "Three Little Birds", "year": "1977" },
@@ -16,6 +17,7 @@
     "name": "Jimmy Cliff",
     "genre": "Reggae",
     "origin": "Jamaica · 1960s–present",
+    "accent": "#15803d",
     "listenFor": "Bright organ bounce and joyful, sing-along melodies.",
     "songs": [
       { "title": "Many Rivers to Cross", "year": "1969" },
@@ -23,10 +25,23 @@
     ]
   },
   {
+    "id": "damian-marley",
+    "name": "Damian Marley",
+    "genre": "Reggae",
+    "origin": "Jamaica · 1990s–present",
+    "accent": "#0f766e",
+    "listenFor": "Deep modern sub-bass blending classic roots reggae with dancehall energy.",
+    "songs": [
+      { "title": "Welcome to Jamrock", "year": "2005" },
+      { "title": "Patience", "year": "2010" }
+    ]
+  },
+  {
     "id": "ella-fitzgerald",
     "name": "Ella Fitzgerald",
     "genre": "Jazz",
     "origin": "USA · 1930s–1990s",
+    "accent": "#4c42d9",
     "listenFor": "Effortless swing feel and playful improvised 'scat' singing.",
     "songs": [
       { "title": "Dream a Little Dream of Me", "year": "1968" },
@@ -39,6 +54,7 @@
     "name": "Miles Davis",
     "genre": "Jazz",
     "origin": "USA · 1940s–1990s",
+    "accent": "#3730a3",
     "listenFor": "Cool, spacious trumpet phrasing and smooth walking bass.",
     "songs": [
       { "title": "So What", "year": "1959" },
@@ -46,10 +62,23 @@
     ]
   },
   {
+    "id": "nina-simone",
+    "name": "Nina Simone",
+    "genre": "Jazz",
+    "origin": "USA · 1950s–2000s",
+    "accent": "#6d28d9",
+    "listenFor": "Deep, velvety vocals and dramatic piano phrasing.",
+    "songs": [
+      { "title": "Feeling Good", "year": "1965" },
+      { "title": "I Put a Spell on You", "year": "1965" }
+    ]
+  },
+  {
     "id": "frankie-knuckles",
     "name": "Frankie Knuckles",
     "genre": "House",
     "origin": "Chicago, USA · 1980s–2010s",
+    "accent": "#0284c7",
     "listenFor": "Steady four-on-the-floor kick drum around 120–125 BPM with soulful chords.",
     "songs": [
       { "title": "Your Love", "year": "1987" },
@@ -61,10 +90,23 @@
     "name": "Disclosure",
     "genre": "House",
     "origin": "UK · 2010s–present",
+    "accent": "#0ea5e9",
     "listenFor": "Crisp off-beat hi-hats, warm synth bass, and modern pop vocals.",
     "songs": [
-      { "title": "Latch (feat. Sam Smith)", "year": "2012" },
-      { "title": "White Noise (feat. AlunaGeorge)", "year": "2013" }
+      { "title": "Latch", "year": "2012" },
+      { "title": "White Noise", "year": "2013" }
+    ]
+  },
+  {
+    "id": "kaytranada",
+    "name": "KAYTRANADA",
+    "genre": "House",
+    "origin": "Canada · 2010s–present",
+    "accent": "#2563eb",
+    "listenFor": "Bouncing swung drums, glossy synth chords, and funky house basslines.",
+    "songs": [
+      { "title": "10%", "year": "2019" },
+      { "title": "Glowed Up", "year": "2016" }
     ]
   },
   {
@@ -72,6 +114,7 @@
     "name": "B.B. King",
     "genre": "Blues",
     "origin": "USA · 1940s–2010s",
+    "accent": "#1d4ed8",
     "listenFor": "Expressive bent 'blue' notes and call-and-answer between voice and guitar.",
     "songs": [
       { "title": "The Thrill Is Gone", "year": "1969" },
@@ -79,10 +122,35 @@
     ]
   },
   {
+    "id": "etta-james",
+    "name": "Etta James",
+    "genre": "Blues",
+    "origin": "USA · 1950s–2010s",
+    "accent": "#4338ca",
+    "listenFor": "Powerful, soaring vocal emotion over slow, swaying chords.",
+    "songs": [
+      { "title": "At Last", "year": "1960" },
+      { "title": "I'd Rather Go Blind", "year": "1967" }
+    ]
+  },
+  {
+    "id": "muddy-waters",
+    "name": "Muddy Waters",
+    "genre": "Blues",
+    "origin": "USA · 1940s–1980s",
+    "accent": "#334155",
+    "listenFor": "Gritty electric slide guitar and raw, stomping Chicago blues rhythm.",
+    "songs": [
+      { "title": "Mannish Boy", "year": "1955" },
+      { "title": "Hoochie Coochie Man", "year": "1954" }
+    ]
+  },
+  {
     "id": "james-brown",
     "name": "James Brown",
     "genre": "Funk",
     "origin": "USA · 1950s–2000s",
+    "accent": "#d97706",
     "listenFor": "Heavy beat 1 ('the one'), tight horn stabs, and unstoppable groove.",
     "songs": [
       { "title": "I Got You (I Feel Good)", "year": "1965" },
@@ -94,6 +162,7 @@
     "name": "Stevie Wonder",
     "genre": "Funk",
     "origin": "USA · 1960s–present",
+    "accent": "#ea580c",
     "listenFor": "Bouncing electric piano/clavinet riffs and infectious syncopation.",
     "songs": [
       { "title": "Superstition", "year": "1972" },
@@ -101,10 +170,23 @@
     ]
   },
   {
+    "id": "anderson-paak",
+    "name": "Anderson .Paak",
+    "genre": "Funk",
+    "origin": "USA · 2010s–present",
+    "accent": "#ca8a04",
+    "listenFor": "Tight live drum pocket, warm bass grooves, and raspy soulful hooks.",
+    "songs": [
+      { "title": "Come Down", "year": "2016" },
+      { "title": "Am I Wrong", "year": "2016" }
+    ]
+  },
+  {
     "id": "queen",
     "name": "Queen",
     "genre": "Rock",
     "origin": "UK · 1970s–1990s",
+    "accent": "#e11d48",
     "listenFor": "Strong backbeat on 2 and 4, layered vocal harmonies, and big guitar energy.",
     "songs": [
       { "title": "Bohemian Rhapsody", "year": "1975" },
@@ -112,10 +194,35 @@
     ]
   },
   {
+    "id": "fleetwood-mac",
+    "name": "Fleetwood Mac",
+    "genre": "Rock",
+    "origin": "UK / USA · 1960s–present",
+    "accent": "#be123c",
+    "listenFor": "Driving bass-and-drum pulse topped with crisp guitars and three-part harmonies.",
+    "songs": [
+      { "title": "Dreams", "year": "1977" },
+      { "title": "The Chain", "year": "1977" }
+    ]
+  },
+  {
+    "id": "nirvana",
+    "name": "Nirvana",
+    "genre": "Rock",
+    "origin": "USA · 1987–1994",
+    "accent": "#9f1239",
+    "listenFor": "Quiet verses exploding into loud, distorted choruses.",
+    "songs": [
+      { "title": "Smells Like Teen Spirit", "year": "1991" },
+      { "title": "Come As You Are", "year": "1991" }
+    ]
+  },
+  {
     "id": "lauryn-hill",
     "name": "Lauryn Hill",
     "genre": "Hip-hop",
     "origin": "USA · 1990s–present",
+    "accent": "#9333ea",
     "listenFor": "Sharp lyrical flow locked tightly into the drum beat with soulful melodies.",
     "songs": [
       { "title": "Doo Wop (That Thing)", "year": "1998" },
@@ -127,6 +234,7 @@
     "name": "Kendrick Lamar",
     "genre": "Hip-hop",
     "origin": "USA · 2010s–present",
+    "accent": "#7e22ce",
     "listenFor": "Rhythmic storytelling, jazz-influenced chords, and dynamic flow changes.",
     "songs": [
       { "title": "Alright", "year": "2015" },
@@ -134,13 +242,26 @@
     ]
   },
   {
+    "id": "nas",
+    "name": "Nas",
+    "genre": "Hip-hop",
+    "origin": "New York, USA · 1990s–present",
+    "accent": "#581c87",
+    "listenFor": "Classic boom-bap drums, jazzy piano loops, and vivid rhyme schemes.",
+    "songs": [
+      { "title": "N.Y. State of Mind", "year": "1994" },
+      { "title": "The World Is Yours", "year": "1994" }
+    ]
+  },
+  {
     "id": "beethoven",
     "name": "Ludwig van Beethoven",
     "genre": "Classical",
     "origin": "Germany / Austria · 1790s–1820s",
+    "accent": "#475569",
     "listenFor": "Short motifs that grow into huge themes and dramatic loud-vs-soft contrast.",
     "songs": [
-      { "title": "Symphony No. 5 (1st movement)", "year": "1808" },
+      { "title": "Symphony No. 5", "year": "1808" },
       { "title": "Für Elise", "year": "1810" }
     ]
   },
@@ -149,10 +270,23 @@
     "name": "Clara Schumann",
     "genre": "Classical",
     "origin": "Germany · 1830s–1890s",
+    "accent": "#64748b",
     "listenFor": "Singing piano melodies with expressive, shifting dynamics.",
     "songs": [
-      { "title": "Piano Trio in G minor, Op. 17", "year": "1846" },
-      { "title": "Three Romances, Op. 11", "year": "1839" }
+      { "title": "Three Romances Op. 11", "year": "1839" },
+      { "title": "Piano Trio in G Minor", "year": "1846" }
+    ]
+  },
+  {
+    "id": "vivaldi",
+    "name": "Antonio Vivaldi",
+    "genre": "Classical",
+    "origin": "Italy · 1690s–1740s",
+    "accent": "#0f766e",
+    "listenFor": "Bright violin lines painted to sound like weather, birds, and seasons.",
+    "songs": [
+      { "title": "The Four Seasons Spring", "year": "1725" },
+      { "title": "The Four Seasons Winter", "year": "1725" }
     ]
   }
 ]
