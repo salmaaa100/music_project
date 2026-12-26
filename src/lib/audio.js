@@ -1,276 +1,236 @@
 import * as Tone from 'tone'
 
+const SOUNDFONT_BASE = 'https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM'
+
+const INSTRUMENT_CONFIG = {
+  violin: {
+    folder: 'violin-mp3',
+    urls: { G4: 'G4.mp3', A4: 'A4.mp3', B4: 'B4.mp3', D5: 'D5.mp3', G5: 'G5.mp3' },
+    phrase: [
+      { note: 'G4', dur: 0.48, time: 0 },
+      { note: 'A4', dur: 0.48, time: 0.44 },
+      { note: 'B4', dur: 0.48, time: 0.88 },
+      { note: 'D5', dur: 0.48, time: 1.32 },
+      { note: 'G5', dur: 0.95, time: 1.76 },
+    ],
+    volume: -2,
+    durationMs: 2800,
+  },
+  cello: {
+    folder: 'cello-mp3',
+    urls: { G2: 'G2.mp3', D3: 'D3.mp3', B3: 'B3.mp3', A3: 'A3.mp3', C3: 'C3.mp3' },
+    // Iconic warm cello arpeggio feel
+    phrase: [
+      { note: 'G2', dur: 0.52, time: 0 },
+      { note: 'D3', dur: 0.52, time: 0.45 },
+      { note: 'B3', dur: 0.52, time: 0.9 },
+      { note: 'A3', dur: 0.48, time: 1.35 },
+      { note: 'B3', dur: 0.48, time: 1.8 },
+      { note: 'D3', dur: 0.95, time: 2.25 },
+    ],
+    volume: -1,
+    durationMs: 3200,
+  },
+  piano: {
+    folder: 'acoustic_grand_piano-mp3',
+    urls: {
+      C4: 'C4.mp3',
+      E4: 'E4.mp3',
+      G4: 'G4.mp3',
+      A4: 'A4.mp3',
+      C5: 'C5.mp3',
+      D5: 'D5.mp3',
+      F4: 'F4.mp3',
+      B4: 'B4.mp3',
+    },
+    phrase: [
+      { note: ['C4', 'E4', 'G4'], dur: 0.7, time: 0 },
+      { note: ['F4', 'A4', 'C5'], dur: 0.7, time: 0.65 },
+      { note: ['G4', 'B4', 'D5'], dur: 0.85, time: 1.3 },
+    ],
+    volume: -2,
+    durationMs: 2250,
+  },
+  'electric-piano': {
+    folder: 'electric_piano_1-mp3',
+    urls: {
+      D4: 'D4.mp3',
+      F4: 'F4.mp3',
+      A4: 'A4.mp3',
+      C5: 'C5.mp3',
+      G4: 'G4.mp3',
+      B4: 'B4.mp3',
+      D5: 'D5.mp3',
+    },
+    phrase: [
+      { note: ['D4', 'F4', 'A4', 'C5'], dur: 0.85, time: 0 },
+      { note: ['G4', 'B4', 'D5'], dur: 0.95, time: 0.85 },
+    ],
+    volume: -2,
+    durationMs: 1950,
+  },
+  'acoustic-guitar': {
+    folder: 'acoustic_guitar_nylon-mp3',
+    urls: { E3: 'E3.mp3', B3: 'B3.mp3', E4: 'E4.mp3', 'G#4': 'Ab4.mp3', B4: 'B4.mp3' },
+    phrase: [
+      { note: 'E3', dur: 1.1, time: 0 },
+      { note: 'B3', dur: 1.0, time: 0.2 },
+      { note: 'E4', dur: 0.9, time: 0.4 },
+      { note: 'G#4', dur: 0.9, time: 0.6 },
+      { note: 'B4', dur: 1.1, time: 0.85 },
+    ],
+    volume: 0,
+    durationMs: 2050,
+  },
+  'electric-guitar': {
+    folder: 'electric_guitar_clean-mp3',
+    urls: { E3: 'E3.mp3', G3: 'G3.mp3', A3: 'A3.mp3', B3: 'B3.mp3', E4: 'E4.mp3' },
+    phrase: [
+      { note: 'E3', dur: 0.42, time: 0 },
+      { note: 'G3', dur: 0.38, time: 0.36 },
+      { note: 'A3', dur: 0.42, time: 0.7 },
+      { note: 'B3', dur: 0.42, time: 1.08 },
+      { note: 'E4', dur: 0.8, time: 1.44 },
+    ],
+    volume: 0,
+    durationMs: 2300,
+  },
+  flute: {
+    folder: 'flute-mp3',
+    urls: { G5: 'G5.mp3', A5: 'A5.mp3', B5: 'B5.mp3', D6: 'D6.mp3' },
+    phrase: [
+      { note: 'G5', dur: 0.45, time: 0 },
+      { note: 'A5', dur: 0.45, time: 0.42 },
+      { note: 'B5', dur: 0.48, time: 0.84 },
+      { note: 'D6', dur: 0.8, time: 1.28 },
+    ],
+    volume: -1,
+    durationMs: 2150,
+  },
+  clarinet: {
+    folder: 'clarinet-mp3',
+    urls: { D3: 'D3.mp3', F3: 'F3.mp3', A3: 'A3.mp3', Bb3: 'Bb3.mp3' },
+    phrase: [
+      { note: 'D3', dur: 0.46, time: 0 },
+      { note: 'F3', dur: 0.46, time: 0.42 },
+      { note: 'A3', dur: 0.46, time: 0.84 },
+      { note: 'Bb3', dur: 0.8, time: 1.28 },
+    ],
+    volume: -1,
+    durationMs: 2150,
+  },
+  saxophone: {
+    folder: 'alto_sax-mp3',
+    urls: { C4: 'C4.mp3', Eb4: 'Eb4.mp3', F4: 'F4.mp3', G4: 'G4.mp3', Bb4: 'Bb4.mp3' },
+    phrase: [
+      { note: 'C4', dur: 0.45, time: 0 },
+      { note: 'Eb4', dur: 0.42, time: 0.4 },
+      { note: 'F4', dur: 0.42, time: 0.78 },
+      { note: 'G4', dur: 0.45, time: 1.18 },
+      { note: 'Bb4', dur: 0.78, time: 1.6 },
+    ],
+    volume: -2,
+    durationMs: 2450,
+  },
+  trumpet: {
+    folder: 'trumpet-mp3',
+    urls: { C4: 'C4.mp3', G4: 'G4.mp3', C5: 'C5.mp3' },
+    phrase: [
+      { note: 'C4', dur: 0.34, time: 0 },
+      { note: 'G4', dur: 0.28, time: 0.34 },
+      { note: 'G4', dur: 0.28, time: 0.64 },
+      { note: 'C5', dur: 0.78, time: 0.96 },
+    ],
+    volume: -2,
+    durationMs: 1850,
+  },
+}
+
+const samplerCache = new Map()
+const loadingPromises = new Map()
+
 async function ensureAudio() {
   if (Tone.getContext().state !== 'running') {
     await Tone.start()
   }
 }
 
-/**
- * Play a single musical note (used in Read Notes).
- */
-export async function playNote(note = 'G4', duration = '2n') {
-  await ensureAudio()
-  const synth = new Tone.Synth({
-    oscillator: { type: 'triangle' },
-    envelope: { attack: 0.02, decay: 0.15, sustain: 0.4, release: 0.8 },
-  }).toDestination()
+async function getSampler(instrument) {
+  const cfg = INSTRUMENT_CONFIG[instrument] || INSTRUMENT_CONFIG.saxophone
+  if (samplerCache.has(instrument)) {
+    return samplerCache.get(instrument)
+  }
+  if (loadingPromises.has(instrument)) {
+    return loadingPromises.get(instrument)
+  }
 
-  synth.volume.value = -6
-  const now = Tone.now()
-  synth.triggerAttackRelease(note, duration, now)
+  const promise = new Promise((resolve, reject) => {
+    const sampler = new Tone.Sampler({
+      urls: cfg.urls,
+      baseUrl: `${SOUNDFONT_BASE}/${cfg.folder}/`,
+      onload: () => {
+        sampler.volume.value = cfg.volume ?? -2
+        samplerCache.set(instrument, sampler)
+        loadingPromises.delete(instrument)
+        resolve(sampler)
+      },
+      onerror: (err) => {
+        loadingPromises.delete(instrument)
+        reject(err)
+      },
+    }).toDestination()
+  })
 
-  window.setTimeout(() => {
-    synth.dispose()
-  }, 1600)
+  loadingPromises.set(instrument, promise)
+  return promise
 }
 
 /**
- * Synthesize short, distinct phrases for instruments.
- * Returns duration in milliseconds so UI waveforms can animate accurately.
+ * Play a single real grand piano note (used in Read Notes).
+ */
+export async function playNote(note = 'G4', duration = '2n') {
+  await ensureAudio()
+  try {
+    const piano = await getSampler('piano')
+    piano.triggerAttackRelease(note, duration, Tone.now())
+  } catch {
+    const synth = new Tone.Synth({ oscillator: { type: 'triangle' } }).toDestination()
+    synth.volume.value = -6
+    synth.triggerAttackRelease(note, duration, Tone.now())
+    window.setTimeout(() => synth.dispose(), 1400)
+  }
+}
+
+/**
+ * Play real studio-recorded instrument samples (FluidR3_GM SoundFonts via Tone.Sampler).
+ * Falls back cleanly to a simple synth if completely offline.
  */
 export async function playInstrumentSample(instrument) {
   await ensureAudio()
-  const now = Tone.now()
-  let durationMs = 2000
+  const cfg = INSTRUMENT_CONFIG[instrument] || INSTRUMENT_CONFIG.saxophone
 
-  if (instrument === 'violin') {
-    const reverb = new Tone.Reverb({ decay: 1.5, wet: 0.25 }).toDestination()
-    const bodyEQ = new Tone.EQ3({ low: -4, mid: 3, high: 1, lowFrequency: 320, highFrequency: 2800 }).connect(reverb)
-    const filter = new Tone.Filter({ frequency: 2400, type: 'lowpass', Q: 1.2 }).connect(bodyEQ)
-    const vibrato = new Tone.Vibrato({ frequency: 5.4, depth: 0.08 }).connect(filter)
-
-    // Layered warm bowed string (fat sawtooth + subtle triangle fundamental)
-    const bow = new Tone.Synth({
-      oscillator: { type: 'fatsawtooth', count: 3, spread: 14 },
-      envelope: { attack: 0.22, decay: 0.2, sustain: 0.72, release: 0.52 },
-    }).connect(vibrato)
-    const core = new Tone.Synth({
-      oscillator: { type: 'triangle' },
-      envelope: { attack: 0.2, decay: 0.2, sustain: 0.8, release: 0.5 },
-    }).connect(vibrato)
-    bow.volume.value = -16
-    core.volume.value = -11
-
-    const notes = ['G4', 'A4', 'B4', 'D5', 'G5']
-    const times = [0, 0.42, 0.84, 1.26, 1.72]
-    notes.forEach((n, i) => {
-      const dur = i === notes.length - 1 ? 0.85 : 0.46
-      bow.triggerAttackRelease(n, dur, now + times[i])
-      core.triggerAttackRelease(n, dur, now + times[i])
+  try {
+    const sampler = await getSampler(instrument)
+    const now = Tone.now()
+    cfg.phrase.forEach((step) => {
+      sampler.triggerAttackRelease(step.note, step.dur, now + step.time)
     })
-    durationMs = 2650
-
-    window.setTimeout(() => {
-      bow.dispose()
-      core.dispose()
-      vibrato.dispose()
-      filter.dispose()
-      bodyEQ.dispose()
-      reverb.dispose()
-    }, durationMs + 1600)
-  } else if (instrument === 'cello') {
-    const reverb = new Tone.Reverb({ decay: 1.9, wet: 0.28 }).toDestination()
-    const bodyEQ = new Tone.EQ3({ low: 4, mid: 2, high: -6, lowFrequency: 180, highFrequency: 1400 }).connect(reverb)
-    const filter = new Tone.Filter({ frequency: 680, type: 'lowpass', Q: 1.1 }).connect(bodyEQ)
-    const vibrato = new Tone.Vibrato({ frequency: 4.3, depth: 0.06 }).connect(filter)
-
-    // Deep resonant wood body (warm low triangle + soft bowed harmonics)
-    const bow = new Tone.Synth({
-      oscillator: { type: 'fatsawtooth', count: 3, spread: 10 },
-      envelope: { attack: 0.26, decay: 0.28, sustain: 0.78, release: 0.65 },
-    }).connect(vibrato)
-    const core = new Tone.Synth({
+    return cfg.durationMs
+  } catch {
+    // Graceful offline fallback
+    const synth = new Tone.Synth({
       oscillator: { type: 'triangle' },
-      envelope: { attack: 0.22, decay: 0.25, sustain: 0.88, release: 0.62 },
-    }).connect(vibrato)
-    bow.volume.value = -13
-    core.volume.value = -7
-
-    // Warm Bach-inspired rising/falling cello phrase
-    const notes = ['C2', 'G2', 'E3', 'D3', 'C3']
-    const times = [0, 0.48, 0.96, 1.44, 1.92]
-    notes.forEach((n, i) => {
-      const dur = i === notes.length - 1 ? 0.95 : 0.52
-      bow.triggerAttackRelease(n, dur, now + times[i])
-      core.triggerAttackRelease(n, dur, now + times[i])
-    })
-    durationMs = 2950
-
-    window.setTimeout(() => {
-      bow.dispose()
-      core.dispose()
-      vibrato.dispose()
-      filter.dispose()
-      bodyEQ.dispose()
-      reverb.dispose()
-    }, durationMs + 1900)
-  } else if (instrument === 'clarinet') {
-    const filter = new Tone.Filter(1200, 'lowpass').toDestination()
-    const synth = new Tone.Synth({
-      oscillator: { type: 'square' },
-      envelope: { attack: 0.06, decay: 0.12, sustain: 0.7, release: 0.22 },
-    }).connect(filter)
-    synth.volume.value = -11
-
-    const notes = ['D3', 'F3', 'A3', 'Bb3']
-    notes.forEach((n, i) => synth.triggerAttackRelease(n, '0.38', now + i * 0.42))
-    durationMs = 1800
-
-    window.setTimeout(() => {
-      synth.dispose()
-      filter.dispose()
-    }, durationMs + 600)
-  } else if (instrument === 'piano') {
-    const synth = new Tone.PolySynth(Tone.Synth, {
-      oscillator: { type: 'triangle' },
-      envelope: { attack: 0.008, decay: 0.45, sustain: 0.25, release: 0.9 },
-    }).toDestination()
-    synth.volume.value = -6
-
-    const chord = ['C4', 'E4', 'G4']
-    synth.triggerAttackRelease(chord, '0.6', now)
-    synth.triggerAttackRelease(['F4', 'A4', 'C5'], '0.6', now + 0.55)
-    synth.triggerAttackRelease(['G4', 'B4', 'D5'], '0.7', now + 1.1)
-    durationMs = 1950
-
-    window.setTimeout(() => {
-      synth.dispose()
-    }, durationMs + 1000)
-  } else if (instrument === 'electric-piano') {
-    const synth = new Tone.PolySynth(Tone.FMSynth, {
-      harmonicity: 2,
-      modulationIndex: 3.2,
-      envelope: { attack: 0.01, decay: 0.6, sustain: 0.2, release: 0.9 },
-    }).toDestination()
-    synth.volume.value = -10
-
-    synth.triggerAttackRelease(['D4', 'F4', 'A4', 'C5'], '0.7', now)
-    synth.triggerAttackRelease(['G4', 'B4', 'D5', 'F5'], '0.7', now + 0.75)
-    durationMs = 1850
-
-    window.setTimeout(() => {
-      synth.dispose()
-    }, durationMs + 1000)
-  } else if (instrument === 'acoustic-guitar') {
-    const synth = new Tone.PluckSynth({
-      attackNoise: 1.2,
-      dampening: 3200,
-      resonance: 0.96,
-    }).toDestination()
-    synth.volume.value = -4
-
-    const notes = ['E3', 'B3', 'E4', 'G#4', 'B4']
-    notes.forEach((n, i) => synth.triggerAttack(n, now + i * 0.22))
-    durationMs = 1750
-
-    window.setTimeout(() => {
-      synth.dispose()
-    }, durationMs + 900)
-  } else if (instrument === 'electric-guitar') {
-    const dist = new Tone.Distortion(0.45).toDestination()
-    const synth = new Tone.Synth({
-      oscillator: { type: 'sawtooth' },
-      envelope: { attack: 0.01, decay: 0.2, sustain: 0.65, release: 0.4 },
-    }).connect(dist)
-    synth.volume.value = -14
-
-    const notes = ['E3', 'G3', 'A3', 'G3', 'E3']
-    notes.forEach((n, i) => synth.triggerAttackRelease(n, '0.3', now + i * 0.34))
-    durationMs = 1900
-
-    window.setTimeout(() => {
-      synth.dispose()
-      dist.dispose()
-    }, durationMs + 700)
-  } else if (instrument === 'flute') {
-    const filter = new Tone.Filter(2600, 'lowpass').toDestination()
-    const noise = new Tone.NoiseSynth({
-      noise: { type: 'pink' },
-      envelope: { attack: 0.05, decay: 0.12, sustain: 0.06, release: 0.15 },
-    }).toDestination()
-    const synth = new Tone.Synth({
-      oscillator: { type: 'sine' },
-      envelope: { attack: 0.09, decay: 0.1, sustain: 0.85, release: 0.3 },
-    }).connect(filter)
-    synth.volume.value = -6
-    noise.volume.value = -26
-
-    const notes = ['G5', 'A5', 'B5', 'D6']
-    notes.forEach((n, i) => {
-      const t = now + i * 0.42
-      synth.triggerAttackRelease(n, '0.36', t)
-      noise.triggerAttackRelease('0.08', t)
-    })
-    durationMs = 1850
-
-    window.setTimeout(() => {
-      synth.dispose()
-      noise.dispose()
-      filter.dispose()
-    }, durationMs + 600)
-  } else if (instrument === 'trumpet') {
-    const synth = new Tone.MonoSynth({
-      oscillator: { type: 'sawtooth' },
-      filter: { Q: 3, type: 'lowpass', rolloff: -12 },
-      envelope: { attack: 0.04, decay: 0.15, sustain: 0.8, release: 0.2 },
-      filterEnvelope: {
-        attack: 0.04,
-        decay: 0.12,
-        sustain: 0.7,
-        release: 0.2,
-        baseFrequency: 700,
-        octaves: 2.6,
-      },
+      envelope: { attack: 0.08, decay: 0.2, sustain: 0.6, release: 0.4 },
     }).toDestination()
     synth.volume.value = -8
-
-    const notes = ['C4', 'G4', 'G4', 'C5']
-    notes.forEach((n, i) => synth.triggerAttackRelease(n, '0.3', now + i * 0.36))
-    durationMs = 1750
-
-    window.setTimeout(() => {
-      synth.dispose()
-    }, durationMs + 600)
-  } else {
-    // Saxophone: warm reedy tone + subtle breath noise
-    const filter = new Tone.Filter({ frequency: 1900, type: 'bandpass', Q: 1.1 }).toDestination()
-    const synth = new Tone.MonoSynth({
-      oscillator: { type: 'sawtooth' },
-      filter: { Q: 2, type: 'lowpass', rolloff: -12 },
-      envelope: { attack: 0.05, decay: 0.2, sustain: 0.75, release: 0.28 },
-      filterEnvelope: {
-        attack: 0.06,
-        decay: 0.15,
-        sustain: 0.5,
-        release: 0.2,
-        baseFrequency: 450,
-        octaves: 2.2,
-      },
-    }).connect(filter)
-    const noise = new Tone.NoiseSynth({
-      noise: { type: 'pink' },
-      envelope: { attack: 0.02, decay: 0.12, sustain: 0.05, release: 0.1 },
-    }).toDestination()
-    synth.volume.value = -6
-    noise.volume.value = -24
-
-    const notes = ['C4', 'Eb4', 'F4', 'G4']
-    notes.forEach((n, i) => {
-      const t = now + i * 0.46
-      synth.triggerAttackRelease(n, '0.4', t)
-      noise.triggerAttackRelease('0.08', t)
+    const now = Tone.now()
+    cfg.phrase.forEach((step) => {
+      const n = Array.isArray(step.note) ? step.note[0] : step.note
+      synth.triggerAttackRelease(n, step.dur, now + step.time)
     })
-    durationMs = 1950
-
-    window.setTimeout(() => {
-      synth.dispose()
-      noise.dispose()
-      filter.dispose()
-    }, durationMs + 700)
+    window.setTimeout(() => synth.dispose(), cfg.durationMs + 800)
+    return cfg.durationMs
   }
-
-  return durationMs
 }
 
 /**

@@ -145,6 +145,7 @@ export default function InstrumentsPage({ profile }) {
             <InstrumentPhoto
               id={recommended.id}
               name={recommended.name}
+              photo={recommended.photo}
               accent={recommended.accent}
             />
             <div className="recommend-text">
@@ -205,6 +206,7 @@ export default function InstrumentsPage({ profile }) {
                 <InstrumentPhoto
                   id={inst.id}
                   name={inst.name}
+                  photo={inst.photo}
                   accent={inst.accent}
                 />
                 <div>
