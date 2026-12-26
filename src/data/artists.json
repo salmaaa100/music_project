@@ -432,5 +432,126 @@
       { "title": "The Four Seasons Spring", "year": "1725" },
       { "title": "The Four Seasons Winter", "year": "1725" }
     ]
+  },
+  {
+    "id": "fairuz",
+    "name": "Fairuz",
+    "genre": "Arabic",
+    "origin": "Lebanon · 1950s–present",
+    "accent": "#0d9488",
+    "listenFor": "Pure, timeless voice blending Levantine melodies with orchestral warmth.",
+    "songs": [
+      { "title": "Li Beirut", "year": "1984" },
+      { "title": "Kifak Inta", "year": "1991" },
+      { "title": "Nassam Alayna El Hawa", "year": "1967" }
+    ]
+  },
+  {
+    "id": "umm-kulthum",
+    "name": "Umm Kulthum",
+    "genre": "Arabic",
+    "origin": "Egypt · 1920s–1975",
+    "accent": "#b45309",
+    "listenFor": "Commanding Tarab vocals, sweeping strings, and hypnotic maqam improvisations.",
+    "songs": [
+      { "title": "Enta Omri", "year": "1964" },
+      { "title": "Alf Leila We Leila", "year": "1969" }
+    ]
+  },
+  {
+    "id": "abdel-halim-hafez",
+    "name": "Abdel Halim Hafez",
+    "genre": "Arabic",
+    "origin": "Egypt · 1950s–1977",
+    "accent": "#0369a1",
+    "listenFor": "Warm, romantic tenor singing supported by lush Egyptian string arrangements.",
+    "songs": [
+      { "title": "Sawah", "year": "1966" },
+      { "title": "Gana El Hawa", "year": "1968" }
+    ]
+  },
+  {
+    "id": "amr-diab",
+    "name": "Amr Diab",
+    "genre": "Arabic",
+    "origin": "Egypt · 1983–present",
+    "accent": "#d97706",
+    "listenFor": "Mediterranean pop hooks layered over crisp Arabic percussion and acoustic guitar.",
+    "songs": [
+      { "title": "Tamally Maak", "year": "2000" },
+      { "title": "Nour El Ain", "year": "1996" }
+    ]
+  },
+  {
+    "id": "cheb-khaled",
+    "name": "Khaled",
+    "genre": "Arabic",
+    "origin": "Algeria · 1980s–present",
+    "accent": "#15803d",
+    "listenFor": "High-energy North African Raï rhythms fused with synths and joyful vocals.",
+    "songs": [
+      { "title": "Didi", "year": "1992" },
+      { "title": "Aïcha", "year": "1996" }
+    ]
+  },
+  {
+    "id": "cheb-mami",
+    "name": "Cheb Mami",
+    "genre": "Arabic",
+    "origin": "Algeria · 1980s–present",
+    "accent": "#0f766e",
+    "listenFor": "Soaring Raï vocal runs gliding smoothly over modern pop and percussive grooves.",
+    "songs": [
+      { "title": "Meli Meli", "year": "1998" },
+      { "title": "Au Pays des Merveilles", "year": "1996" }
+    ]
+  },
+  {
+    "id": "warda",
+    "name": "Warda Al-Jazairia",
+    "genre": "Arabic",
+    "origin": "Algeria / Egypt · 1950s–2012",
+    "accent": "#be123c",
+    "listenFor": "Deep emotional phrasing and iconic classic Arabic orchestra swells.",
+    "songs": [
+      { "title": "Batwanes Beek", "year": "1992" },
+      { "title": "Haramt Ahebak", "year": "1993" }
+    ]
+  },
+  {
+    "id": "majida-el-roumi",
+    "name": "Majida El Roumi",
+    "genre": "Arabic",
+    "origin": "Lebanon · 1974–present",
+    "accent": "#6d28d9",
+    "listenFor": "Classically trained soprano voice paired with poetic, cinematic arrangements.",
+    "songs": [
+      { "title": "Kalimat", "year": "1991" },
+      { "title": "Beirut Set El Donia", "year": "1993" }
+    ]
+  },
+  {
+    "id": "nancy-ajram",
+    "name": "Nancy Ajram",
+    "genre": "Arabic",
+    "origin": "Lebanon · 1998–present",
+    "accent": "#db2777",
+    "listenFor": "Upbeat, catchy Arabic pop melodies over lively hand-drum dance rhythms.",
+    "songs": [
+      { "title": "Ya Tabtab", "year": "2006" },
+      { "title": "Ah W Noss", "year": "2004" }
+    ]
+  },
+  {
+    "id": "cairokee",
+    "name": "Cairokee",
+    "genre": "Arabic",
+    "origin": "Egypt · 2003–present",
+    "accent": "#334155",
+    "listenFor": "Modern Arabic indie rock blending electric guitars with soulful Cairo storytelling.",
+    "songs": [
+      { "title": "Ya El Midan", "year": "2011" },
+      { "title": "Baset", "year": "2022" }
+    ]
   }
 ]

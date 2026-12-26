@@ -158,5 +158,21 @@
       { "id": "kick", "label": "Timpani", "steps": [1, 0, 0, 0, 0, 0, 1, 0] }
     ],
     "history": "Spanning Baroque, Classical, and Romantic eras, orchestral music tells stories purely through melody, harmony, and changing volume."
+  },
+  {
+    "id": "arabic",
+    "name": "Arabic",
+    "subtitle": "Middle East & North Africa · classic Tarab to modern pop & Raï",
+    "whatMakesIt": "Expressive melodies using rich scales (maqamat) over iconic hand-drum grooves like the Maqsum.",
+    "listenFor": "Deep 'dum' and crisp 'tak' rhythms, sweeping strings, oud melodies, and soaring vocal ornaments.",
+    "patternName": "Classic Maqsum groove (Dum-Tak-Tak-Dum-Tak)",
+    "bpm": 108,
+    "swing": 0.08,
+    "tracks": [
+      { "id": "hihat", "label": "Riq", "steps": [1, 0, 1, 1, 1, 0, 1, 0] },
+      { "id": "snare", "label": "Tak", "steps": [0, 1, 0, 1, 0, 0, 1, 0] },
+      { "id": "kick", "label": "Dum", "steps": [1, 0, 0, 0, 1, 0, 0, 0] }
+    ],
+    "history": "Spanning classic Egyptian and Levantine Tarab orchestras, North African Raï, and modern Arabic pop, Arabic music blends hypnotic percussion with deeply emotional storytelling."
   }
 ]

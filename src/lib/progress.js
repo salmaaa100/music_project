@@ -3,7 +3,7 @@ const STORAGE_KEY = 'soundbase_progress_v1'
 const DEFAULT_PROGRESS = {
   read: { completed: 0, total: 10, bestScore: 0 },
   ear: { completed: 0, total: 10, bestScore: 0 },
-  genres: { visited: [], total: 10 },
+  genres: { visited: [], total: 11 },
   rhythm: { tappedTempo: false, markedParts: [], total: 2 },
 }
 
