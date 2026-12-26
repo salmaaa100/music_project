@@ -33,7 +33,35 @@ export default function Layout({
         <div className="glow-orb orb-1" />
         <div className="glow-orb orb-2" />
         <div className="glow-orb orb-3" />
+        <div className="sound-ring ring-1" />
+        <div className="sound-ring ring-2" />
         <div className="music-grid-pattern" />
+        <svg
+          className="soundwave-ribbon wave-1"
+          viewBox="0 0 1440 220"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,120 C240,40 420,200 720,115 C1020,30 1200,190 1440,105"
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="2.2"
+          />
+          <path
+            d="M0,145 C260,70 460,210 740,135 C1040,55 1220,205 1440,125"
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="1.2"
+            opacity="0.55"
+          />
+        </svg>
+        <div className="ambient-sparkles">
+          <span className="sparkle s1">✦</span>
+          <span className="sparkle s2">✧</span>
+          <span className="sparkle s3">✦</span>
+          <span className="sparkle s4">✧</span>
+          <span className="sparkle s5">✦</span>
+        </div>
         {FLOATING_NOTES.map((note, idx) => (
           <span
             key={idx}

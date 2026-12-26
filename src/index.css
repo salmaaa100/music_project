@@ -122,6 +122,122 @@ button:focus-visible {
   animation: note-float linear infinite;
 }
 
+/* Concentric pulsing sound rings */
+.sound-ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  animation: ring-pulse 8s ease-out infinite;
+}
+
+.ring-1 {
+  width: 280px;
+  height: 280px;
+  top: -40px;
+  left: 4%;
+}
+
+.ring-2 {
+  width: 240px;
+  height: 240px;
+  bottom: 40px;
+  right: 5%;
+  animation-delay: 4s;
+}
+
+@keyframes ring-pulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Flowing soundwave ribbon */
+.soundwave-ribbon {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  height: 210px;
+  bottom: 14%;
+  opacity: 0.16;
+  animation: wave-sway 12s ease-in-out infinite alternate;
+}
+
+@keyframes wave-sway {
+  from {
+    transform: translateX(-2%) translateY(0) scaleY(0.92);
+  }
+  to {
+    transform: translateX(2%) translateY(-14px) scaleY(1.08);
+  }
+}
+
+/* Gentle twinkling musical sparkles */
+.ambient-sparkles {
+  position: absolute;
+  inset: 0;
+}
+
+.sparkle {
+  position: absolute;
+  color: var(--accent);
+  font-size: 1rem;
+  opacity: 0;
+  animation: sparkle-twinkle 5.5s ease-in-out infinite;
+}
+
+.sparkle.s1 {
+  top: 22%;
+  left: 11%;
+  animation-delay: 0s;
+}
+
+.sparkle.s2 {
+  top: 34%;
+  right: 13%;
+  font-size: 1.25rem;
+  animation-delay: 1.2s;
+}
+
+.sparkle.s3 {
+  top: 68%;
+  left: 22%;
+  animation-delay: 2.5s;
+}
+
+.sparkle.s4 {
+  top: 76%;
+  right: 24%;
+  font-size: 1.15rem;
+  animation-delay: 3.7s;
+}
+
+.sparkle.s5 {
+  top: 18%;
+  left: 64%;
+  animation-delay: 4.4s;
+}
+
+@keyframes sparkle-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.25) rotate(25deg);
+  }
+}
+
 @keyframes orb-drift {
   0% {
     transform: translate(0, 0) scale(1);
@@ -1840,7 +1956,10 @@ button.user-pill {
   .floating-note,
   .mascot-wrap,
   .eq-bar,
-  .nav-link.active::after {
+  .nav-link.active::after,
+  .sound-ring,
+  .soundwave-ribbon,
+  .sparkle {
     animation: none;
   }
 }
