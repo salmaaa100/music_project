@@ -1,12 +1,12 @@
 const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'read', label: 'Read' },
-  { id: 'ear', label: 'Ear' },
-  { id: 'instruments', label: 'Instruments' },
-  { id: 'genres', label: 'Genres' },
-  { id: 'artists', label: 'Artists' },
-  { id: 'coach', label: 'Coach' },
-  { id: 'profile', label: 'Profile' },
+  { id: 'home', label: 'Home', icon: '⌂' },
+  { id: 'read', label: 'Read', icon: '𝄞' },
+  { id: 'ear', label: 'Ear', icon: '♪' },
+  { id: 'instruments', label: 'Instruments', icon: '♫' },
+  { id: 'genres', label: 'Genres', icon: '◉' },
+  { id: 'artists', label: 'Artists', icon: '★' },
+  { id: 'coach', label: 'Coach', icon: '✦' },
+  { id: 'profile', label: 'Profile', icon: '☺' },
 ]
 
 const FLOATING_NOTES = [
@@ -80,7 +80,10 @@ export default function Layout({
                 className={`nav-link ${page === item.id ? 'active' : ''}`}
                 onClick={() => onNavigate(item.id)}
               >
-                {item.label}
+                <span className="nav-icon" aria-hidden="true">
+                  {item.icon}
+                </span>
+                <span className="nav-label">{item.label}</span>
               </button>
             ))}
 
