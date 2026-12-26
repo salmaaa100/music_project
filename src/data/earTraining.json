@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ear-1",
+    "question": "Which instrument do you hear?",
+    "level": "Level 1: one instrument alone",
+    "instrument": "violin",
+    "options": ["Violin", "Cello", "Clarinet", "Saxophone"],
+    "answer": "Violin",
+    "clue": "High, bright and bowed. A cello sounds lower and warmer."
+  },
+  {
+    "id": "ear-2",
+    "question": "Which instrument do you hear?",
+    "level": "Level 1: one instrument alone",
+    "instrument": "cello",
+    "options": ["Violin", "Cello", "Clarinet", "Saxophone"],
+    "answer": "Cello",
+    "clue": "Low, warm and bowed. A violin would sound higher and brighter."
+  },
+  {
+    "id": "ear-3",
+    "question": "Which instrument do you hear?",
+    "level": "Level 1: one instrument alone",
+    "instrument": "clarinet",
+    "options": ["Violin", "Cello", "Clarinet", "Saxophone"],
+    "answer": "Clarinet",
+    "clue": "Round, woody and smooth in the middle-low range. Saxophone is breathier and more voice-like."
+  },
+  {
+    "id": "ear-4",
+    "question": "Which instrument do you hear?",
+    "level": "Level 1: one instrument alone",
+    "instrument": "saxophone",
+    "options": ["Violin", "Cello", "Clarinet", "Saxophone"],
+    "answer": "Saxophone",
+    "clue": "Breathy, expressive and voice-like with a reedy edge."
+  },
+  {
+    "id": "ear-5",
+    "question": "Which instrument do you hear?",
+    "level": "Level 1: one instrument alone",
+    "instrument": "cello",
+    "options": ["Violin", "Cello", "Clarinet", "Saxophone"],
+    "answer": "Cello",
+    "clue": "Deep and resonant with a smooth bowed attack."
+  },
+  {
+    "id": "ear-6",
+    "question": "Which instrument do you hear?",
+    "level": "Level 1: one instrument alone",
+    "instrument": "violin",
+    "options": ["Violin", "Cello", "Clarinet", "Saxophone"],
+    "answer": "Violin",
+    "clue": "Crisp high register with bright bowed shimmer."
+  },
+  {
+    "id": "ear-7",
+    "question": "Which instrument do you hear?",
+    "level": "Level 1: one instrument alone",
+    "instrument": "saxophone",
+    "options": ["Violin", "Cello", "Clarinet", "Saxophone"],
+    "answer": "Saxophone",
+    "clue": "Warm reed buzz with a slight breathy puff at the start of each note."
+  },
+  {
+    "id": "ear-8",
+    "question": "Which instrument do you hear?",
+    "level": "Level 1: one instrument alone",
+    "instrument": "clarinet",
+    "options": ["Violin", "Cello", "Clarinet", "Saxophone"],
+    "answer": "Clarinet",
+    "clue": "Hollow and rounded tone — almost like singing through a wooden tube."
+  },
+  {
+    "id": "ear-9",
+    "question": "Which instrument do you hear?",
+    "level": "Level 1: one instrument alone",
+    "instrument": "violin",
+    "options": ["Violin", "Cello", "Clarinet", "Saxophone"],
+    "answer": "Violin",
+    "clue": "Bright, singing upper notes played with a bow."
+  },
+  {
+    "id": "ear-10",
+    "question": "Which instrument do you hear?",
+    "level": "Level 1: one instrument alone",
+    "instrument": "cello",
+    "options": ["Violin", "Cello", "Clarinet", "Saxophone"],
+    "answer": "Cello",
+    "clue": "Rich low strings that feel warm and grounded."
+  }
+]

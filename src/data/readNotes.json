@@ -1,0 +1,102 @@
+[
+  {
+    "id": "treble-1",
+    "question": "Which note is this?",
+    "lesson": "Treble clef",
+    "note": "E4",
+    "vexKey": "e/4",
+    "options": ["E", "G", "B", "D"],
+    "answer": "E",
+    "clue": "Bottom line (line 1). The treble clef lines from bottom to top are E, G, B, D, F."
+  },
+  {
+    "id": "treble-2",
+    "question": "Which note is this?",
+    "lesson": "Treble clef",
+    "note": "F4",
+    "vexKey": "f/4",
+    "options": ["F", "A", "C", "E"],
+    "answer": "F",
+    "clue": "First space from the bottom. The four spaces spell F, A, C, E."
+  },
+  {
+    "id": "treble-3",
+    "question": "Which note is this?",
+    "lesson": "Treble clef",
+    "note": "G4",
+    "vexKey": "g/4",
+    "options": ["E", "G", "B", "D"],
+    "answer": "G",
+    "clue": "The treble clef curls around the G line (second line from the bottom)."
+  },
+  {
+    "id": "treble-4",
+    "question": "Which note is this?",
+    "lesson": "Treble clef",
+    "note": "A4",
+    "vexKey": "a/4",
+    "options": ["G", "A", "B", "C"],
+    "answer": "A",
+    "clue": "Second space from the bottom — the 'A' in F-A-C-E."
+  },
+  {
+    "id": "treble-5",
+    "question": "Which note is this?",
+    "lesson": "Treble clef",
+    "note": "B4",
+    "vexKey": "b/4",
+    "options": ["G", "A", "B", "D"],
+    "answer": "B",
+    "clue": "Middle line of the staff (line 3): E, G, B, D, F."
+  },
+  {
+    "id": "treble-6",
+    "question": "Which note is this?",
+    "lesson": "Treble clef",
+    "note": "C5",
+    "vexKey": "c/5",
+    "options": ["A", "B", "C", "D"],
+    "answer": "C",
+    "clue": "Third space from the bottom — the 'C' in F-A-C-E."
+  },
+  {
+    "id": "treble-7",
+    "question": "Which note is this?",
+    "lesson": "Treble clef",
+    "note": "D5",
+    "vexKey": "d/5",
+    "options": ["B", "C", "D", "F"],
+    "answer": "D",
+    "clue": "Fourth line from the bottom: E, G, B, D, F."
+  },
+  {
+    "id": "treble-8",
+    "question": "Which note is this?",
+    "lesson": "Treble clef",
+    "note": "E5",
+    "vexKey": "e/5",
+    "options": ["C", "D", "E", "F"],
+    "answer": "E",
+    "clue": "Top space of the staff — the 'E' in F-A-C-E."
+  },
+  {
+    "id": "treble-9",
+    "question": "Which note is this?",
+    "lesson": "Treble clef",
+    "note": "F5",
+    "vexKey": "f/5",
+    "options": ["D", "E", "F", "G"],
+    "answer": "F",
+    "clue": "Top line of the staff (line 5): E, G, B, D, F."
+  },
+  {
+    "id": "treble-10",
+    "question": "Which note is this?",
+    "lesson": "Treble clef",
+    "note": "G4",
+    "vexKey": "g/4",
+    "options": ["F", "G", "A", "B"],
+    "answer": "G",
+    "clue": "Second line from the bottom — right inside the curl of the treble clef."
+  }
+]

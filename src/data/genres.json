@@ -1,0 +1,50 @@
+[
+  {
+    "id": "reggae",
+    "name": "Reggae",
+    "subtitle": "Jamaica · late 1960s · grew out of ska and rocksteady",
+    "whatMakesIt": "Off-beat guitar chops and a deep bass that leaves space. Put the guitar on the beat and the feel is gone.",
+    "listenFor": "One-drop drums, bouncing organ, relaxed tempo, bass you can hum.",
+    "patternName": "The one-drop pattern",
+    "bpm": 78,
+    "swing": 0,
+    "tracks": [
+      { "id": "hihat", "label": "Hi-hat", "steps": [1, 1, 1, 1, 1, 1, 1, 1] },
+      { "id": "snare", "label": "Snare", "steps": [0, 0, 0, 0, 1, 0, 0, 0] },
+      { "id": "kick", "label": "Kick", "steps": [0, 0, 0, 0, 1, 0, 0, 0] }
+    ],
+    "history": "Born in Kingston, Jamaica from the slowed-down groove of rocksteady and ska, reggae puts weight on beat 3 (the 'one-drop') and leaves beat 1 open."
+  },
+  {
+    "id": "jazz",
+    "name": "Jazz",
+    "subtitle": "New Orleans · early 1900s · rooted in blues and ragtime",
+    "whatMakesIt": "Swing and improvisation. Straighten out the uneven 'da-ba-da' pulse and the bounce disappears.",
+    "listenFor": "Ride cymbal pulse, walking bass, snare hits that answer the melody, musicians trading ideas.",
+    "patternName": "Basic swing ride pattern",
+    "bpm": 116,
+    "swing": 0.35,
+    "tracks": [
+      { "id": "hihat", "label": "Ride", "steps": [1, 0, 1, 1, 1, 0, 1, 1] },
+      { "id": "snare", "label": "Snare", "steps": [0, 0, 0, 1, 0, 0, 0, 1] },
+      { "id": "kick", "label": "Kick", "steps": [1, 0, 0, 0, 1, 0, 0, 0] }
+    ],
+    "history": "Growing out of Black communities in New Orleans, jazz blended blues feeling, brass bands, and ragtime into a music built around real-time conversation."
+  },
+  {
+    "id": "house",
+    "name": "House",
+    "subtitle": "Chicago · early 1980s · born in late-night dance clubs",
+    "whatMakesIt": "A steady kick drum on every beat, usually around 120 to 130 BPM. That four-on-the-floor pulse keeps the room moving.",
+    "listenFor": "Kick on beats 1, 2, 3, 4, crisp off-beat hi-hat, claps or snare on 2 and 4, looping chords.",
+    "patternName": "Four-on-the-floor pattern",
+    "bpm": 124,
+    "swing": 0,
+    "tracks": [
+      { "id": "hihat", "label": "Hi-hat", "steps": [0, 1, 0, 1, 0, 1, 0, 1] },
+      { "id": "snare", "label": "Snare", "steps": [0, 0, 1, 0, 0, 0, 1, 0] },
+      { "id": "kick", "label": "Kick", "steps": [1, 0, 1, 0, 1, 0, 1, 0] }
+    ],
+    "history": "DJs in Chicago combined disco records with drum machines and synthesizers, stripping tracks down to a hypnotic, steady kick that made everyone dance."
+  }
+]
