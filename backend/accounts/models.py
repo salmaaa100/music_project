@@ -11,6 +11,17 @@ def default_progress():
     }
 
 
+def default_profile():
+    return {
+        "displayName": "Music Lover",
+        "bio": "Learning to read notes, spot instruments, and feel every groove.",
+        "theme": "indigo",
+        "accessory": "headphones",
+        "dailyGoalMinutes": 5,
+        "mascotMood": "happy",
+    }
+
+
 class UserProgress(models.Model):
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -18,6 +29,7 @@ class UserProgress(models.Model):
         related_name="soundbase_progress",
     )
     data = models.JSONField(default=default_progress)
+    profile = models.JSONField(default=default_profile)
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):

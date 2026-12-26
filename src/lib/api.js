@@ -48,10 +48,10 @@ export function fetchCurrentUser() {
   return apiRequest('/api/auth/me/')
 }
 
-export function registerAccount({ username, email, password, progress }) {
+export function registerAccount({ username, email, password, progress, profile }) {
   return apiRequest('/api/auth/register/', {
     method: 'POST',
-    body: { username, email, password, progress },
+    body: { username, email, password, progress, profile },
   })
 }
 
@@ -70,5 +70,12 @@ export function syncProgressToServer(progress) {
   return apiRequest('/api/progress/', {
     method: 'PUT',
     body: { progress },
+  })
+}
+
+export function syncProfileToServer(profile) {
+  return apiRequest('/api/profile/', {
+    method: 'PUT',
+    body: { profile },
   })
 }

@@ -4,6 +4,8 @@ const NAV_ITEMS = [
   { id: 'ear', label: 'Ear' },
   { id: 'genres', label: 'Genres' },
   { id: 'rhythm', label: 'Rhythm' },
+  { id: 'coach', label: 'Coach' },
+  { id: 'profile', label: 'Profile' },
 ]
 
 export default function Layout({
@@ -40,7 +42,13 @@ export default function Layout({
 
             {user ? (
               <div className="auth-nav">
-                <span className="user-pill">{user.username}</span>
+                <button
+                  type="button"
+                  className="user-pill"
+                  onClick={() => onNavigate('profile')}
+                >
+                  {user.username}
+                </button>
                 <button
                   type="button"
                   className="btn-outline btn-sm"

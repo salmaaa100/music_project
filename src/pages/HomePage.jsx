@@ -1,6 +1,11 @@
+import Mascot from '../components/Mascot'
+import { calculateXP, getLevelFromXP } from '../lib/profile'
 import { getNextStep, getPercent } from '../lib/progress'
 
-export default function HomePage({ progress, onNavigate }) {
+export default function HomePage({ progress, profile, onNavigate }) {
+  const xp = calculateXP(progress)
+  const { level } = getLevelFromXP(xp)
+
   const paths = [
     {
       id: 'read',
@@ -48,10 +53,28 @@ export default function HomePage({ progress, onNavigate }) {
 
   return (
     <div>
-      <h1 className="page-title">Understand the music you love</h1>
-      <p className="page-subtitle">
-        Pick a path. Each lesson takes about 5 minutes.
-      </p>
+      <div className="home-hero">
+        <div className="home-hero-text">
+          <h1 className="page-title">Understand the music you love</h1>
+          <p className="page-subtitle" style={{ marginBottom: 12 }}>
+            Pick a path, {profile.displayName || 'friend'}. Each lesson takes about 5 minutes.
+          </p>
+          <div className="badge-row">
+            <span className="stat-pill">Level {level}</span>
+            <span className="stat-pill">{xp} XP</span>
+            <span className="stat-pill">Goal: {profile.dailyGoalMinutes} min/day</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          className="mascot-cta"
+          onClick={() => onNavigate('coach')}
+          title="Ask Pip for a custom quiz"
+        >
+          <Mascot mood="happy" size={86} accessory={profile.accessory} />
+          <span className="mascot-cta-label">Ask Pip for a quiz!</span>
+        </button>
+      </div>
 
       <div className="path-grid">
         {paths.map((path) => (
@@ -76,13 +99,22 @@ export default function HomePage({ progress, onNavigate }) {
         ))}
       </div>
 
-      <button
-        type="button"
-        className="btn-primary"
-        onClick={() => onNavigate(nextStep.page)}
-      >
-        {nextStep.label} →
-      </button>
+      <div className="home-actions">
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={() => onNavigate(nextStep.page)}
+        >
+          {nextStep.label} →
+        </button>
+        <button
+          type="button"
+          className="btn-soft"
+          onClick={() => onNavigate('coach')}
+        >
+          Open Quiz Coach
+        </button>
+      </div>
     </div>
   )
 }

@@ -7,9 +7,13 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
-from .models import UserProgress, default_progress
+from .models import UserProgress, default_profile, default_progress
 
 User = get_user_model()
+
+VALID_THEMES = {"indigo", "teal", "coral", "amber"}
+VALID_ACCESSORIES = {"headphones", "crown", "cap"}
+VALID_GOALS = {5, 10, 15}
 
 
 def _parse_json(request):
@@ -29,7 +33,8 @@ def _serialize_user(user):
 
 def _get_or_create_progress(user):
     progress, _ = UserProgress.objects.get_or_create(
-        user=user, defaults={"data": default_progress()}
+        user=user,
+        defaults={"data": default_progress(), "profile": default_profile()},
     )
     return progress
 
@@ -74,6 +79,37 @@ def _sanitize_progress(payload):
     }
 
 
+def _sanitize_profile(payload, fallback_name="Music Lover"):
+    base = default_profile()
+    base["displayName"] = fallback_name
+    if not isinstance(payload, dict):
+        return base
+
+    display_name = str(payload.get("displayName") or fallback_name).strip()[:40]
+    bio = str(payload.get("bio") if payload.get("bio") is not None else base["bio"]).strip()[:180]
+    theme = payload.get("theme") if payload.get("theme") in VALID_THEMES else base["theme"]
+    accessory = (
+        payload.get("accessory")
+        if payload.get("accessory") in VALID_ACCESSORIES
+        else base["accessory"]
+    )
+    try:
+        goal = int(payload.get("dailyGoalMinutes", base["dailyGoalMinutes"]))
+    except (TypeError, ValueError):
+        goal = base["dailyGoalMinutes"]
+    if goal not in VALID_GOALS:
+        goal = base["dailyGoalMinutes"]
+
+    return {
+        "displayName": display_name or fallback_name,
+        "bio": bio,
+        "theme": theme,
+        "accessory": accessory,
+        "dailyGoalMinutes": goal,
+        "mascotMood": str(payload.get("mascotMood") or "happy"),
+    }
+
+
 @require_GET
 @ensure_csrf_cookie
 def csrf_view(request):
@@ -90,6 +126,7 @@ def me_view(request):
         {
             "user": _serialize_user(request.user),
             "progress": progress.data,
+            "profile": progress.profile or default_profile(),
         }
     )
 
@@ -104,6 +141,7 @@ def register_view(request):
     email = (body.get("email") or "").strip()
     password = body.get("password") or ""
     initial_progress = body.get("progress")
+    initial_profile = body.get("profile")
 
     if len(username) < 3:
         return JsonResponse(
@@ -133,13 +171,17 @@ def register_view(request):
         if initial_progress
         else default_progress()
     )
-    progress = UserProgress.objects.create(user=user, data=progress_data)
+    profile_data = _sanitize_profile(initial_profile, fallback_name=username)
+    progress = UserProgress.objects.create(
+        user=user, data=progress_data, profile=profile_data
+    )
     login(request, user)
 
     return JsonResponse(
         {
             "user": _serialize_user(user),
             "progress": progress.data,
+            "profile": progress.profile,
         },
         status=201,
     )
@@ -171,6 +213,7 @@ def login_view(request):
         {
             "user": _serialize_user(user),
             "progress": progress.data,
+            "profile": progress.profile or default_profile(),
         }
     )
 
@@ -199,3 +242,23 @@ def progress_view(request):
     progress.data = _sanitize_progress(raw_progress)
     progress.save(update_fields=["data", "updated_at"])
     return JsonResponse({"progress": progress.data})
+
+
+@require_http_methods(["GET", "PUT"])
+def profile_view(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({"error": "Not authenticated."}, status=401)
+
+    progress = _get_or_create_progress(request.user)
+
+    if request.method == "GET":
+        return JsonResponse({"profile": progress.profile or default_profile()})
+
+    body = _parse_json(request)
+    if body is None:
+        return JsonResponse({"error": "Invalid JSON body."}, status=400)
+
+    raw_profile = body.get("profile", body)
+    progress.profile = _sanitize_profile(raw_profile, fallback_name=request.user.username)
+    progress.save(update_fields=["profile", "updated_at"])
+    return JsonResponse({"profile": progress.profile})

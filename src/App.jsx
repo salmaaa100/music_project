@@ -1,23 +1,33 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Layout from './components/Layout'
 import AuthPage from './pages/AuthPage'
+import CoachPage from './pages/CoachPage'
 import EarTrainingPage from './pages/EarTrainingPage'
 import GenresPage from './pages/GenresPage'
 import HomePage from './pages/HomePage'
+import ProfilePage from './pages/ProfilePage'
 import ReadNotesPage from './pages/ReadNotesPage'
 import RhythmPage from './pages/RhythmPage'
 import {
   fetchCurrentUser,
   logoutAccount,
+  syncProfileToServer,
   syncProgressToServer,
 } from './lib/api'
+import { applyTheme, loadProfile, saveProfile } from './lib/profile'
 import { loadProgress, saveProgress } from './lib/progress'
 
 export default function App() {
   const [page, setPage] = useState('home')
   const [user, setUser] = useState(null)
   const [progress, setProgress] = useState(() => loadProgress())
+  const [profile, setProfile] = useState(() => loadProfile())
   const skipNextSyncRef = useRef(true)
+  const skipNextProfileSyncRef = useRef(true)
+
+  useEffect(() => {
+    applyTheme(profile.theme)
+  }, [profile.theme])
 
   useEffect(() => {
     let active = true
@@ -25,9 +35,13 @@ export default function App() {
       .then((data) => {
         if (!active) return
         skipNextSyncRef.current = true
+        skipNextProfileSyncRef.current = true
         setUser(data.user)
         if (data.progress) {
           setProgress(data.progress)
+        }
+        if (data.profile) {
+          setProfile(data.profile)
         }
       })
       .catch(() => {
@@ -51,14 +65,34 @@ export default function App() {
     })
   }, [progress, user])
 
-  const handleAuthenticated = useCallback((nextUser, serverProgress) => {
-    skipNextSyncRef.current = true
-    setUser(nextUser)
-    if (serverProgress) {
-      setProgress(serverProgress)
+  useEffect(() => {
+    saveProfile(profile)
+
+    if (!user) return
+    if (skipNextProfileSyncRef.current) {
+      skipNextProfileSyncRef.current = false
+      return
     }
-    setPage('home')
-  }, [])
+    syncProfileToServer(profile).catch(() => {
+      // Keep local profile if a transient network error occurs
+    })
+  }, [profile, user])
+
+  const handleAuthenticated = useCallback(
+    (nextUser, serverProgress, serverProfile) => {
+      skipNextSyncRef.current = true
+      skipNextProfileSyncRef.current = true
+      setUser(nextUser)
+      if (serverProgress) {
+        setProgress(serverProgress)
+      }
+      if (serverProfile) {
+        setProfile(serverProfile)
+      }
+      setPage('home')
+    },
+    [],
+  )
 
   const handleLogout = useCallback(async () => {
     try {
@@ -136,15 +170,30 @@ export default function App() {
       onLogout={handleLogout}
     >
       {page === 'home' && (
-        <HomePage progress={progress} onNavigate={setPage} />
+        <HomePage
+          progress={progress}
+          profile={profile}
+          onNavigate={setPage}
+        />
       )}
       {page === 'auth' && (
         <AuthPage
           guestProgress={progress}
+          guestProfile={profile}
           onAuthenticated={handleAuthenticated}
           onCancel={() => setPage('home')}
         />
       )}
+      {page === 'profile' && (
+        <ProfilePage
+          user={user}
+          profile={profile}
+          progress={progress}
+          onUpdateProfile={setProfile}
+          onNavigate={setPage}
+        />
+      )}
+      {page === 'coach' && <CoachPage profile={profile} />}
       {page === 'read' && <ReadNotesPage onComplete={handleReadComplete} />}
       {page === 'ear' && <EarTrainingPage onComplete={handleEarComplete} />}
       {page === 'genres' && <GenresPage onVisitGenre={handleVisitGenre} />}

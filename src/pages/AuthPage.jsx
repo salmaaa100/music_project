@@ -1,7 +1,12 @@
 import { useState } from 'react'
 import { loginAccount, registerAccount } from '../lib/api'
 
-export default function AuthPage({ guestProgress, onAuthenticated, onCancel }) {
+export default function AuthPage({
+  guestProgress,
+  guestProfile,
+  onAuthenticated,
+  onCancel,
+}) {
   const [mode, setMode] = useState('login')
   const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
@@ -23,12 +28,13 @@ export default function AuthPage({ guestProgress, onAuthenticated, onCancel }) {
             email: email.trim(),
             password,
             progress: guestProgress,
+            profile: guestProfile,
           })
         : await loginAccount({
             username: username.trim(),
             password,
           })
-      onAuthenticated(data.user, data.progress)
+      onAuthenticated(data.user, data.progress, data.profile)
     } catch (err) {
       setError(err.message || 'Could not reach the server. Is Django running?')
     } finally {
