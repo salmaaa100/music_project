@@ -1,0 +1,122 @@
+[
+  {
+    "id": "piano",
+    "name": "Piano / Keyboard",
+    "family": "Keys",
+    "accent": "#4c42d9",
+    "beginnerLevel": "Very easy to start",
+    "budget": "$100–$400 (digital keyboard)",
+    "volume": "Can use headphones",
+    "sound": "Percussive, rich, and crystal clear — every note is laid out in a straight line.",
+    "whyChoose": "Best for learning chords, reading notes (C D E / Do Re Mi), and writing songs.",
+    "genres": ["Classical", "Jazz", "R&B", "House", "Pop"]
+  },
+  {
+    "id": "electric-piano",
+    "name": "Electric Piano",
+    "family": "Keys",
+    "accent": "#6d28d9",
+    "beginnerLevel": "Very easy to start",
+    "budget": "$150–$600",
+    "volume": "Headphone-friendly",
+    "sound": "Softer, warmer, and bell-like compared to an acoustic piano.",
+    "whyChoose": "Gives instant neo-soul, jazz, and lo-fi warmth right out of the box.",
+    "genres": ["R&B", "Jazz", "Funk", "Hip-hop"]
+  },
+  {
+    "id": "acoustic-guitar",
+    "name": "Acoustic Guitar",
+    "family": "Strings",
+    "accent": "#d97706",
+    "beginnerLevel": "Easy to start",
+    "budget": "$100–$300",
+    "volume": "Medium (no amp needed)",
+    "sound": "Woody, warm, and fades quickly after you pluck or strum.",
+    "whyChoose": "Portable, affordable, and with just 4 chords you can play hundreds of songs.",
+    "genres": ["Rock", "Reggae", "Blues", "Folk"]
+  },
+  {
+    "id": "electric-guitar",
+    "name": "Electric Guitar",
+    "family": "Strings",
+    "accent": "#e11d48",
+    "beginnerLevel": "Easy to start",
+    "budget": "$150–$400 (starter kit)",
+    "volume": "Quiet with headphones + mini amp",
+    "sound": "Holds notes longer, bends smoothly, and can distort with grit.",
+    "whyChoose": "Softer strings make it gentler on beginner fingertips than acoustic!",
+    "genres": ["Rock", "Blues", "Funk", "Reggae"]
+  },
+  {
+    "id": "violin",
+    "name": "Violin",
+    "family": "Strings",
+    "accent": "#be123c",
+    "beginnerLevel": "Challenging at first",
+    "budget": "$120–$350 (student outfit)",
+    "volume": "Bright and carrying",
+    "sound": "High, bright, and singing when played with a bow.",
+    "whyChoose": "Incredibly expressive and rewarding if you love melody and classical or folk.",
+    "genres": ["Classical", "Folk", "Film scores"]
+  },
+  {
+    "id": "cello",
+    "name": "Cello",
+    "family": "Strings",
+    "accent": "#9f1239",
+    "beginnerLevel": "Moderate",
+    "budget": "$250–$600 (or rent)",
+    "volume": "Warm and full",
+    "sound": "Low, warm, and deeply resonant — closest string sound to a human voice.",
+    "whyChoose": "Amazing if you love deep emotional lines without shrill high notes.",
+    "genres": ["Classical", "Film scores", "Indie"]
+  },
+  {
+    "id": "flute",
+    "name": "Flute",
+    "family": "Woodwind",
+    "accent": "#0284c7",
+    "beginnerLevel": "Moderate",
+    "budget": "$120–$300",
+    "volume": "Soft to medium",
+    "sound": "Airy, light, and shimmering in the high register.",
+    "whyChoose": "Lightweight, easy to carry, and teaches breath control fast.",
+    "genres": ["Classical", "Jazz", "Afrobeats"]
+  },
+  {
+    "id": "clarinet",
+    "name": "Clarinet",
+    "family": "Woodwind",
+    "accent": "#0f766e",
+    "beginnerLevel": "Moderate",
+    "budget": "$150–$350",
+    "volume": "Medium",
+    "sound": "Round, woody, and smooth — goes much lower than the flute.",
+    "whyChoose": "Versatile single-reed sound used in jazz, classical, and world music.",
+    "genres": ["Jazz", "Classical", "Blues"]
+  },
+  {
+    "id": "saxophone",
+    "name": "Saxophone",
+    "family": "Woodwind",
+    "accent": "#ca8a04",
+    "beginnerLevel": "Easy–Moderate",
+    "budget": "$250–$600 (or rent)",
+    "volume": "Loud and expressive",
+    "sound": "Breathy, soulful, and voice-like with a warm reedy edge.",
+    "whyChoose": "One of the most expressive solo instruments for jazz, funk, and R&B.",
+    "genres": ["Jazz", "Funk", "R&B", "Afrobeats"]
+  },
+  {
+    "id": "trumpet",
+    "name": "Trumpet",
+    "family": "Brass",
+    "accent": "#ea580c",
+    "beginnerLevel": "Moderate",
+    "budget": "$150–$400",
+    "volume": "Loud (use a mute to practice)",
+    "sound": "Sharp, bright, and brassy with punchy attack.",
+    "whyChoose": "Only 3 valves to learn — great for jazz hooks, funk horns, and fanfares.",
+    "genres": ["Jazz", "Funk", "Afrobeats", "Classical"]
+  }
+]

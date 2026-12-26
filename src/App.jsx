@@ -6,6 +6,7 @@ import CoachPage from './pages/CoachPage'
 import EarTrainingPage from './pages/EarTrainingPage'
 import GenresPage from './pages/GenresPage'
 import HomePage from './pages/HomePage'
+import InstrumentsPage from './pages/InstrumentsPage'
 import ProfilePage from './pages/ProfilePage'
 import ReadNotesPage from './pages/ReadNotesPage'
 import RhythmPage from './pages/RhythmPage'
@@ -213,6 +214,7 @@ export default function App() {
       {page === 'coach' && <CoachPage profile={profile} />}
       {page === 'read' && <ReadNotesPage onComplete={handleReadComplete} />}
       {page === 'ear' && <EarTrainingPage onComplete={handleEarComplete} />}
+      {page === 'instruments' && <InstrumentsPage profile={profile} />}
       {page === 'genres' && (
         <GenresPage
           onVisitGenre={handleVisitGenre}
